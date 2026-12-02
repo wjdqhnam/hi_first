@@ -1,0 +1,45 @@
+# api.slack.com/apps → Create New App → From a manifest 에 붙여넣기 (Socket Mode라 공개 주소가 필요 없음)
+display_information:
+  name: 버그 제보 도우미
+  description: Slack 버그 제보를 분석해 알려진 이슈와 연결하고 Jira 등록을 돕습니다
+features:
+  bot_user:
+    display_name: bug-helper
+    always_online: true
+  shortcuts:
+    - name: 버그로 분석
+      type: message
+      callback_id: analyze_bug
+      description: 이 메시지를 버그 제보로 분석합니다
+  slash_commands:
+    - command: /bug
+      description: 버그 제보하기
+      usage_hint: "[문제 설명, 비우면 입력 창]"
+    - command: /bug-admin
+      description: 연결 상태 점검
+      usage_hint: check
+  app_home:
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - channels:history
+      - groups:history
+      - im:history
+      - chat:write
+      - commands
+      - reactions:read
+      - files:read
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.channels
+      - message.groups
+      - message.im
+      - reaction_added
+  interactivity:
+    is_enabled: true
+  socket_mode_enabled: true

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>버그 제보 관리</title>
+<meta name="description" content="Slack으로 들어온 버그 제보를 모아 보고 처리하는 관리 화면">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/app.css?v=APPVER">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <h1>버그 제보 관리</h1>
+    <nav class="tabs" aria-label="메뉴">
+      <a href="?view=reports" data-view="reports">Slack 제보</a>
+      <a href="?view=metrics" data-view="metrics">지표</a>
+      <a href="?view=test" data-view="test">분석 시험</a>
+    </nav>
+    <div class="who"><span id="me"></span><button class="key" id="logout" type="button">로그아웃</button></div>
+  </div>
+</header>
+<main class="container page" id="page"></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const STATUS = { queued: "대기", analyzing: "분석 중", review: "검토 대기", registering: "처리 중", registered: "등록됨", rejected: "반려", analysis_failed: "분석 실패" };
+const ACTION = { jira_new: "Jira 신규 등록", jira_add: "기존 이슈에 추가", reject: "반려", retry: "다시 분석", reanalyze: "다시 분석",
+  analyze: "분석 요청", rejected: "반려", "접수": "접수", "분석": "분석 완료", "분석 실패": "분석 실패", "Jira 완료": "Jira 처리 완료", "Jira 해결": "Jira에서 해결됨 (제보자 알림)", "답변 독촉": "답변 독촉 (제보자에게 다시 질문)", "처리 기한 초과": "처리 기한 초과 (담당자 채널 경고)", "Jira 실패": "Jira 실패", "권한 없음": "권한 없는 버튼 클릭" };
+const SAMPLES = [
+  "아이폰 iOS 17, 앱 3.3.1에서 로그인 버튼을 누르면 바로 앱이 꺼져요. 매번 그래요.",
+  "첨부파일 올리면 실패해요.",
+  "윈도우 11, 앱 3.4.2에서 보고서 > 엑셀 내보내기를 누르면 파일의 한글이 전부 깨져요.",
+  "안드로이드 앱 3.4.2인데 푸시 알림이 30분씩 늦게 와요. 팀 전체가 그래요.",
+  "일정을 매주 반복되게 설정하는 기능이 있으면 좋겠어요.",
+  "결재선 저장은 어떻게 하나요?",
+];
+let ME = null, timer = null;
+
+const when = (t) => new Date(t * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "X-CSRF-Token": ME?.csrf || "", ...(opts.headers || {}) } });
+  if (r.status === 401) { location.href = "/login"; throw new Error("로그인이 필요해요."); }
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.detail || "요청을 처리하지 못했어요.");
+  return d;
+}
+const params = () => Object.fromEntries(new URLSearchParams(location.search));
+function go(p) { history.pushState(null, "", "?" + new URLSearchParams(p)); route(); }
+
+// 채점 결과: 점수, 계산 과정, 근거 (계산식은 analyzer.priority_of와 같음)
+const SEVERITY = ["불편하거나 일반 문의·요청", "기능이 동작하지 않거나 결과가 틀림", "강제 종료·데이터 손실·기능을 전혀 쓸 수 없음"];
+const SCOPE = ["본인만 또는 언급 없음", "한 팀 또는 여러 명", "여러 팀·전사"];
+const SCORE_WORD = ["없음", "일부", "충분"];
+const FREQ_W = { "매번": 0.5, "가끔": 0, "한 번": -0.5, "언급 없음": 0 };
+const WORK_W = { "업무 중단": 2, "업무 지연": 1, "우회 가능": -1, "언급 없음": 0 };
+function scoringHTML(d) {
+  const s = d.score, mv = d.metrics_view;
+  const sum = mv.reduce((a, m) => a + m.score, 0), max = mv.length * 2;
+  // 재현 빈도·업무 영향 가중은 버그 제보만 (analyzer.priority_of와 같은 계산)
+  const isBug = d.label === "버그" || d.label === "빈값";
+  const fw = isBug && s.frequency ? FREQ_W[s.frequency] ?? 0 : 0, ww = isBug && s.work_impact ? WORK_W[s.work_impact] ?? 0 : 0;
+  const impact = s.severity * 2 + s.scope + fw + ww;
+  const rule = impact >= 5 ? "5 이상이라 P1" : impact >= 3 ? "3 이상이라 P2" : impact >= 1 ? "1 이상이라 P3" : "1 미만이라 P4";
+  const sign = (v) => (v < 0 ? `− ${-v}` : `+ ${v}`);
+  const dk = new Set(s.dont_know || []);
+  const names = { ...Object.fromEntries(mv.map((m) => [m.key, m.name])), severity: "심각도", scope: "영향 범위", frequency: "재현 빈도", work_impact: "업무 영향" };
+  // v8부터는 항목별 근거(reasons)가 따로 옴. 이전 결과는 한 덩어리 근거를 항목 키 앞에서 나눔
+  let reasons = s.reasons || null;
+  let loose = [];
+  if (!reasons) {
+    const keyRe = new RegExp("(?:^|\\s)(" + Object.keys(names).join("|") + ")\\s*:\\s*", "g");
+    loose = (s.reasoning || "").replace(keyRe, "\n$1: ").split(/\n+/).map((x) => x.trim()).filter(Boolean)
+      .map((x) => x.replace(/^(\w+):\s*/, (all, k) => (names[k] ? names[k] + ": " : all)));
+  }
+  const why = (k) => (reasons && reasons[k] ? `<div class="note why">${esc(reasons[k])}</div>` : "");
+  const rows = [
+    ["severity", `심각도 <span class="num">${s.severity}점</span>`, SEVERITY[s.severity]],
+    ["scope", `영향 범위 <span class="num">${s.scope}점</span>`, SCOPE[s.scope]],
+    ...(s.frequency ? [["frequency", "재현 빈도", `${esc(s.frequency)}${isBug ? ` (${sign(fw)})` : " (버그만 반영)"}`]] : []),
+    ...(s.work_impact ? [["work_impact", "업무 영향", `${esc(s.work_impact)}${isBug ? ` (${sign(ww)})` : " (버그만 반영)"}`]] : []),
+  ];
+  const calc = `영향도 = 심각도 <b class="num">${s.severity}</b> × 2 + 영향 범위 <b class="num">${s.scope}</b>`
+    + (s.frequency && isBug ? ` ${sign(fw).replace(/[\d.]+/, (n) => `<b class="num">${n}</b>`)}(빈도)` : "")
+    + (s.work_impact && isBug ? ` ${sign(ww).replace(/[\d.]+/, (n) => `<b class="num">${n}</b>`)}(업무)` : "")
+    + ` = <b class="num">${impact}</b>, ${rule}`;
+  return `<div class="section"><h2>채점 결과</h2>
+    <div class="scoring">
+      <div>
+        <div class="fighead"><h3>정보 완성도</h3><span class="fig num">${s.completeness}%</span></div>
+        <div class="metrics one">${mv.map((m) => `<div class="metric"><span>${esc(m.name)}${dk.has(m.key) ? ' <span class="note">모름으로 답함</span>' : ""}${why(m.key)}</span><span class="cells" aria-label="${m.score}점 / 2점"><i class="${m.score >= 1 ? "on" : ""}"></i><i class="${m.score >= 2 ? "on" : ""}"></i></span><span class="num">${m.score}점 ${SCORE_WORD[m.score]}</span></div>`).join("")}</div>
+        <p class="calc">항목 점수 합 <b class="num">${sum}</b> / 만점 <b class="num">${max}</b> = <b class="num">${s.completeness}%</b></p>
+      </div>
+      <div>
+        <div class="fighead"><h3>우선순위</h3><span class="fig ${s.priority === "P1" || s.priority === "P2" ? "hot" : ""}">${esc(s.priority)}</span></div>
+        <dl class="kv">
+          ${rows.map(([k, dt, dd]) => `<dt>${dt}</dt><dd>${dd}${why(k)}</dd>`).join("")}
+          ${s.service_related ? `<dt>WorkHub 관련</dt><dd>${esc(s.service_related)}</dd>` : ""}
+        </dl>
+        <p class="calc">${calc}</p>
+        <p class="note">기준: 5 이상 P1, 3 이상 P2, 1 이상 P3, 그 미만 P4. 재현 빈도는 매번 +0.5, 한 번 −0.5이고 업무 영향은 중단 +2, 지연 +1, 우회 가능 −1</p>
+      </div>
+    </div>
+    ${loose.length ? `<div class="reasons"><h3>채점 근거</h3><ul>${loose.map((x) => `<li>${esc(x.replace(/^[-•]\s*/, ""))}</li>`).join("")}</ul></div>` : ""}
+  </div>`;
+}
+
+// 처리 결과 상자: 반려 사유 또는 Jira 등록 결과
+function closedHTML(d) {
+  const c = d.closed;
+  if (!c || !["rejected", "registered"].includes(d.status)) return "";
+  const head = d.status === "rejected" ? "반려됨" : "Jira에 등록됨";
+  const body = d.status === "rejected"
+    ? `<dt>사유</dt><dd>${esc(c.reason || "(사유 없음)")}</dd>`
+    : `<dt>이슈</dt><dd>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener" class="mono">${esc(c.detail)}</a>` : `<span class="mono">${esc(c.detail)}</span>`}</dd>`;
+  return `<div class="closed closed-${d.status}" role="status"><h3>${head}</h3><dl>${body}
+    <dt>처리한 사람</dt><dd class="mono">${esc(c.actor)}</dd><dt>처리 시각</dt><dd class="num">${when(c.at)}</dd></dl></div>`;
+}
+
+// 확신도: 분류·이슈 연결 중 하나라도 낮으면 확인 필요
+function confHTML(d) {
+  const c = d.cls.confidence, l = d.link.confidence;
+  if (!c && !l) return "";
+  const low = c === "낮음" || l === "낮음";
+  return `<span class="note ${low ? "conf-low" : ""}">${low ? "확인 필요 · " : ""}확신도: 분류 ${esc(c || "-")}, 이슈 연결 ${esc(l || "-")}</span>`;
+}
+// 분석 결과 화면: 분석 시험과 제보 상세가 함께 씀
+function resultHTML(d, raw, rep) {
+  const s = d.score, x = d.ext, linked = d.link.linked, none = '<span class="none">없음</span>';
+  const issues = linked.length ? `<div class="table-wrap"><table class="issues">
+      <thead><tr><th scope="col">이슈</th><th scope="col">내용과 판정</th><th scope="col">상태</th><th scope="col">수정 버전</th></tr></thead>
+      <tbody>${linked.map((l) => `<tr class="${l.status === "확정" ? "confirmed" : "candidate"}">
+        <td><span class="mono">${esc(l.id)}</span><div class="note">${esc(l.status)}, ${esc(l.type)}</div></td>
+        <td>${esc(l.title)}<div class="verdict">${esc(l.verdict)}</div>
+          ${l.workaround ? `<div class="note">우회·조치: ${esc(l.workaround)}</div>` : ""}
+          <div class="note">연결 근거: ${esc(l.reason)}</div></td>
+        <td>${esc(l.issue_status)}</td><td class="mono">${l.fixed_in ? esc(l.fixed_in) : "없음"}</td></tr>`).join("")}</tbody></table></div>`
+    : '<p class="muted">연결된 알려진 이슈가 없습니다.</p>';
+  const tools = d.link.tools.map((t) => `${t.name}(${JSON.stringify(t.input)}) → ${Array.isArray(t.output) ? t.output.map((o) => o.id).join(", ") || "결과 없음" : JSON.stringify(t.output).slice(0, 80)}`).join("\n");
+  const ver = x.app_version ? `<span class="val">${esc(x.app_version)}</span>${x.app_version_norm && x.app_version_norm !== x.app_version ? ` (${esc(x.app_version_norm)})` : ""}` : none;
+  return `
+    <dl class="verdict-row">
+      <div><dt>분류</dt><dd>${esc(d.label)}</dd>${confHTML(d)}</div>
+      <div><dt>우선순위</dt><dd class="${s.priority === "P1" || s.priority === "P2" ? "hot" : ""}">${esc(s.priority)}</dd>${(s.adjust || []).map((n) => `<span class="note">${esc(n)}</span>`).join("")}</div>
+      <div><dt>정보 완성도</dt><dd>${s.completeness}%</dd></div>
+      ${rep && rep.status === "rejected" ? `<div class="outcome rejected"><dt>처리 결과</dt><dd class="action">반려</dd><span class="note">분석 제안: ${esc(d.action)}</span></div>`
+        : rep && rep.status === "registered" ? `<div class="outcome registered"><dt>처리 결과</dt><dd class="action">Jira 등록 <span class="mono">${esc(rep.jira_key || "")}</span></dd><span class="note">분석 제안: ${esc(d.action)}</span></div>`
+        : `<div><dt>처리 방식</dt><dd class="action">${esc(d.action)}</dd></div>`}
+    </dl>
+    <div class="section"><h2>연결된 이슈</h2>${issues}</div>
+    <div class="section"><h2>부족한 정보</h2>${d.missing.length ? `<ol class="missing">${d.missing.map((m) => `<li>${esc(m)}</li>`).join("")}</ol>` : '<p class="muted">부족한 정보가 없습니다.</p>'}<div id="fixslot"></div></div>
+    <div class="mapping one">
+      <div><h3>추출 정보</h3><dl>
+        <dt>환경</dt><dd>${x.environment ? `<span class="val">${esc(x.environment)}</span>` : none}</dd>
+        <dt>앱 버전</dt><dd>${ver}</dd>
+        <dt>재현 절차</dt><dd>${x.steps.length ? `<ol>${x.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : none}</dd>
+      </dl></div>
+    </div>
+    ${scoringHTML(d)}
+    <div class="section"><details><summary>분석 근거와 조회 기록</summary>
+      <pre>분류: ${esc(d.cls.reasoning)}\n\n추출: ${esc(x.reasoning)}\n\n스코어링: ${esc(s.reasoning)}\n\n이슈 연결: ${esc(d.link.reasoning)}\n\n도구 호출:\n${esc(tools) || "없음"}</pre></details>
+      <dl class="meta">${d.request_id ? `<div><dt>request_id</dt><dd>${esc(d.request_id)}</dd></div>` : ""}
+        <div><dt>소요</dt><dd>${(d.elapsed_ms / 1000).toFixed(1)}초</dd></div><div><dt>비용</dt><dd>${d.billing === "claude_code" ? `구독 사용 (API였다면 $${d.cost_usd})` : `$${d.cost_usd}`}</dd></div><div><dt>LLM 호출</dt><dd>${d.usage.length}회</dd></div></dl></div>`;
+}
+
+// ---------- Slack 제보 목록 ----------
+async function viewReports() {
+  const p = params();
+  const sel = (name, label, opts) => `<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" data-k="${name}"><option value="">전체</option>${opts.map(([v, t]) => `<option value="${v}" ${p[name] === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
+  $("page").innerHTML = `
+    <div class="filters">
+      ${sel("status", "상태", Object.entries(STATUS))}
+      ${sel("label", "분류", ["버그", "문의", "개선 요청", "빈값"].map((v) => [v, v]))}
+      ${sel("priority", "우선순위", ["P1", "P2", "P3", "P4"].map((v) => [v, v]))}
+      <div class="field"><label for="f-sort">정렬</label><select id="f-sort" data-k="sort"><option value="">급한 순</option><option value="recent" ${p.sort === "recent" ? "selected" : ""}>최신순</option></select></div>
+      <div class="field grow"><label for="f-q">검색</label><input type="text" id="f-q" placeholder="제보 내용이나 Jira 키" value="${esc(p.q || "")}"></div>
+    </div>
+    <div id="list"><div class="panel skeleton" aria-label="불러오는 중"><span></span><span></span><span></span><span></span></div></div>`;
+  document.querySelectorAll(".filters select").forEach((s) => s.addEventListener("change", () => go({ ...params(), view: "reports", [s.dataset.k]: s.value })));
+  let qt; $("f-q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { history.replaceState(null, "", "?" + new URLSearchParams({ ...params(), q: e.target.value })); loadList(); }, 300); });
+  await loadList();
+  timer = setInterval(loadList, 5000);
+}
+
+async function loadList() {
+  const p = params();
+  try {
+    const d = await api("/api/reports?" + new URLSearchParams({ status: p.status || "", label: p.label || "", priority: p.priority || "", q: p.q || "", sort: p.sort || "" }));
+    // 급한 순일 때는 구역이 바뀌는 곳에 제목 줄을 넣어 왜 위에 있는지 보이게 함
+    const SEC = { overdue: "⏰ 처리 기한 초과", check: "확인 필요 (AI 확신도 낮음)", rest: "나머지 (최신순)" };
+    const cnt = {};
+    d.reports.forEach((r) => { cnt[r.section] = (cnt[r.section] || 0) + 1; });
+    const head = (r, i) => p.sort !== "recent" && (i === 0 || d.reports[i - 1].section !== r.section) && Object.keys(cnt).length > 1
+      ? `<tr class="sec ${r.section}"><td colspan="6">${SEC[r.section]} · ${cnt[r.section]}건</td></tr>` : "";
+    if (!d.total) {
+      $("list").innerHTML = '<div class="panel empty"><h2>아직 Slack 제보가 없어요</h2><p>Slack에서 봇을 멘션하거나 메시지에 🎫 반응을 달면 여기에 쌓여요. 봇(slack_bot.py)이 켜져 있어야 해요.</p></div>';
+      return;
+    }
+    $("list").innerHTML = `<p class="muted count">${d.reports.length}건 / 전체 ${d.total}건</p>` + (d.reports.length ? `<div class="table-wrap"><table class="issues list">
+      <thead><tr><th scope="col">접수</th><th scope="col">제보</th><th scope="col">분류</th><th scope="col">우선순위</th><th scope="col">상태</th><th scope="col">Jira</th></tr></thead>
+      <tbody>${d.reports.map((r, i) => `${head(r, i)}<tr><td class="num">${when(r.created)}</td>
+        <td><a href="?view=report&id=${r.id}" data-id="${r.id}">${esc(r.title) || '<span class="muted">(분석 전)</span>'}</a><div class="note">${esc(r.channel)} 채널, 제보자 <span class="mono">${esc(r.user || "-")}</span>${r.overdue ? ' · <span class="conf-low">처리 기한 초과</span>' : ""}${r.conf_low && r.status === "review" ? ' · <span class="conf-low">확인 필요</span>' : ""}${r.group_size > 1 ? ` · 같은 문제 ${r.group_size}건` : ""}${r.overridden ? " · 담당자 수정" : ""}</div></td>
+        <td>${esc(r.label || "-")}</td><td class="${r.priority === "P1" || r.priority === "P2" ? "hot" : ""}">${esc(r.priority || "-")}</td>
+        <td class="st st-${r.status}">${STATUS[r.status] || r.status}${r.status === "rejected" && r.closed?.reason ? `<div class="note reason">${esc(r.closed.reason)}</div>` : ""}</td><td class="mono">${esc(r.jira_key || "-")}</td></tr>`).join("")}</tbody></table></div>`
+      : '<div class="panel empty"><p>조건에 맞는 제보가 없어요. 필터를 바꿔 보세요.</p></div>');
+    document.querySelectorAll("a[data-id]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go({ view: "report", id: a.dataset.id }); }));
+  } catch (e) { $("list").innerHTML = `<div class="panel empty"><h2>목록을 불러오지 못했어요</h2><p class="err">${esc(e.message)}</p></div>`; }
+}
+
+// 같은 문제 묶음과 묶을 후보 (자동으로 묶지 않고 담당자가 확정)
+function groupHTML(d) {
+  const row = (m, btn) => `<li><a href="?view=report&id=${m.id}" data-id="${m.id}">#${m.id}</a> ${esc(m.title || "")}
+    <div class="note">${STATUS[m.status] || m.status}${m.jira_key ? `, <span class="mono">${esc(m.jira_key)}</span>` : ""}${m.reason ? `, ${esc(m.reason)}` : ""}</div>${m.why ? `<div class="note">AI 판단 근거: ${esc(m.why)}</div>` : ""}${btn}</li>`;
+  const mem = d.group.filter((m) => m.id !== d.id);
+  const own = d.group.length ? `<p class="note">이 제보를 포함해 ${d.group.length}건, 제보자 수만큼 영향 범위에 반영돼요.</p>
+    <ol class="log">${mem.map((m) => row(m, "")).join("")}</ol><button class="key" type="button" id="ungroup">이 제보를 묶음에서 빼기</button>` : "";
+  // 등록된 묶음에 들어가면 Jira 이슈에 추가되고 제보자에게 알림이 가므로 버튼 이름과 확인 창으로 미리 알림
+  const btn = (c) => c.add_to ? `<button class="key" type="button" data-group="${c.id}" data-jira="${esc(c.add_to)}">묶고 ${esc(c.add_to)}에 추가 (제보자 알림)</button>`
+    : `<button class="key" type="button" data-group="${c.id}">같은 문제로 묶기</button>`;
+  const list = (grade, head) => {
+    const cs = d.candidates.filter((c) => c.grade === grade);
+    return cs.length ? `<h3>${head}</h3><ol class="log">${cs.map((c) => row(c, btn(c))).join("")}</ol>` : "";
+  };
+  const cand = list("추천", "같은 문제로 보이는 제보 (같은 알려진 이슈 또는 AI 확인)") + list("참고", "참고: 문장만 비슷한 제보 (같은 문제인지 꼭 확인)");
+  // 후보가 없어도 칸을 보여 줘야 '확인 중'인지 '없음'인지 알 수 있음
+  if (!own && !cand) return `<div class="section"><h2>같은 문제 제보</h2><p class="note">${d.same_pending ? "AI가 최근 제보 중 같은 문제가 있는지 확인하고 있어요. 1~2분 뒤 다시 보여 드려요." : "최근 14일 안에 같은 문제로 보이는 제보가 없어요. (같은 분류 제보를 AI가 확인함)"}</p></div>`;
+  return `<div class="section"><h2>같은 문제 제보</h2>${own}${cand}<p class="err" id="grp-err" role="alert"></p></div>`;
+}
+
+// ---------- 제보 상세 ----------
+async function viewReport() {
+  const id = params().id;
+  $("page").innerHTML = '<div class="panel skeleton" aria-label="불러오는 중"><span></span><span></span><span></span><span></span></div>';
+  let d;
+  try { d = await api(`/api/reports/${id}`); } catch (e) { $("page").innerHTML = `<div class="panel empty"><h2>제보를 불러오지 못했어요</h2><p class="err">${esc(e.message)}</p></div>`; return; }
+  const linked = d.result ? d.result.link.linked : [];
+  // 같은 묶음이 이미 등록된 이슈가 있으면 그 이슈에 추가하는 버튼을 맨 앞에 (연쇄 추가가 실패한 경우)
+  const btns = d.actions.flatMap((a) => a === "jira_add" ? [...(d.group_key ? [[a, d.group_key, `${d.group_key}에 추가 (같은 묶음)`]] : []),
+    ...linked.filter((l) => l.status === "확정" && l.id !== d.group_key).map((l) => [a, l.id, `${l.id}에 추가`])] : [[a, "", ACTION[a]]]);
+  $("page").innerHTML = `
+    <a class="back" href="?view=reports">제보 목록으로</a>
+    <div class="detail">
+      <div class="result">
+        <div class="section-head"><h2>제보 #${d.id}</h2><span class="st badge st-${d.status}">${STATUS[d.status] || d.status}${d.jira_key ? `, <span class="mono">${esc(d.jira_key)}</span>` : ""}</span></div>
+        <p class="report-text">${esc((d.result && d.result.masked) || d.thread.map((m) => m.text).join("\n") || "(본문 없음)")}</p>
+        ${closedHTML(d)}
+        ${d.result ? resultHTML(d.result, d.result.masked, d) : '<div class="panel empty"><p>아직 분석 결과가 없어요.</p></div>'}
+      </div>
+      <aside class="side">
+        <div class="section"><h2>처리</h2>
+          ${btns.length ? `<div class="actions">${btns.map(([a, issue, t]) => `<button class="key ${a === "jira_new" ? "key--primary" : ""}" type="button" data-a="${a}" data-issue="${esc(issue)}">${esc(t)}</button>`).join("")}</div>
+            <p class="muted small">처리 결과는 Slack 스레드에도 같이 반영돼요.</p>` : '<p class="muted">지금 상태에서는 할 수 있는 처리가 없어요.</p>'}
+          <form class="reject-form" id="reject-form" hidden>
+            <label for="reject-template">반려 사유 (제보자에게 Slack으로 전달돼요)</label>
+            <select id="reject-template">${(d.reject_reasons || []).map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
+            <label for="reject-reason">추가 설명 (기타를 고르면 필수)</label>
+            <textarea id="reject-reason" maxlength="400" placeholder="예: SCRUM-6과 같은 문제예요"></textarea>
+            ${d.group.length > 1 ? `<label class="note"><input type="checkbox" id="reject-group" disabled> 같은 문제로 묶인 ${d.group.length - 1}건도 같은 사유로 반려 (제보자들에게 알림)</label>
+            <p class="note" id="reject-group-note">중복·정상 동작·무관·이미 해결 사유만 함께 반려할 수 있어요. 체크하지 않으면 이 제보만 반려되고 묶음에서 빠져요.</p>` : ""}
+            <div class="reject-actions"><button class="key" type="button" id="reject-cancel">취소</button><button class="key key--danger" type="submit">반려하기</button></div>
+          </form>
+          <p class="err" id="act-err" role="alert"></p></div>
+        ${groupHTML(d)}
+        ${d.result && ["review", "analysis_failed", "queued"].includes(d.status) ? `<div class="section"><h2>판단 수정</h2>
+          <form class="reject-form" id="ov-form">
+            <label for="ov-label">분류</label><select id="ov-label">${d.labels.map((v) => `<option ${v === d.result.label ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+            <label for="ov-prio">우선순위</label><select id="ov-prio">${d.priorities.map((v) => `<option ${v === d.result.score.priority ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+            <label for="ov-reason">고친 이유 (처리 기록과 평가 데이터에 남아요)</label>
+            <textarea id="ov-reason" maxlength="300" placeholder="예: 결재 마감일이라 오늘 안에 고쳐야 해요"></textarea>
+            <div class="reject-actions"><button class="key" type="submit">저장</button></div>
+          </form>${d.result.override ? `<p class="note">${esc(d.result.override.actor)} 님이 고침: ${esc(d.result.override.reason)}</p>` : ""}</div>` : ""}
+        <div class="section"><h2>Slack 스레드</h2><ol class="thread">${d.thread.map((m) => `<li><span class="mono">${esc(m.user || "-")}</span><p>${esc(m.text)}</p></li>`).join("") || '<li class="muted">저장된 메시지가 없어요.</li>'}</ol>
+          <p class="muted small">분석 ${d.rounds}회, 개인정보는 가려서 보여 줘요.</p></div>
+        <div class="section"><h2>처리 기록</h2><ol class="log">${d.audit.map((a) => `<li><span class="num">${when(a.at)}</span> ${esc(ACTION[a.action] || a.action)} <span class="mono">${esc(a.actor)}</span>${a.detail ? `<div class="note">${esc(a.detail)}</div>` : ""}</li>`).join("")}</ol></div>
+      </aside>
+    </div>`;
+  document.querySelector("a.back").addEventListener("click", (e) => { e.preventDefault(); history.back(); });
+  const send = async (body) => {
+    document.querySelectorAll(".actions button, #reject-form button").forEach((x) => (x.disabled = true));
+    try { await api(`/api/reports/${id}/action`, { method: "POST", body: JSON.stringify(body) }); setTimeout(viewReport, 1500); }
+    catch (e) { $("act-err").textContent = e.message; document.querySelectorAll(".actions button, #reject-form button").forEach((x) => (x.disabled = false)); }
+  };
+  document.querySelectorAll(".actions button").forEach((b) => b.addEventListener("click", () => {
+    $("act-err").textContent = "";
+    // 반려는 사유를 받은 뒤 처리
+    if (b.dataset.a === "reject") { $("reject-form").hidden = false; $("reject-reason").focus(); return; }
+    send({ action: b.dataset.a, issue: b.dataset.issue });
+  }));
+  $("reject-cancel")?.addEventListener("click", () => { $("reject-form").hidden = true; });
+  const post = async (path, body, err) => {
+    try { await api(path, { method: "POST", body: JSON.stringify(body || {}) }); clearTimeout(timer); viewReport(); } catch (e) { $(err).textContent = e.message; }
+  };
+  document.querySelectorAll("[data-group]").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.jira;
+    if (key && !confirm(`묶으면 검토 대기 중인 제보가 ${key}에 추가되고, 제보자에게 Slack 알림이 가요. 되돌릴 수 없어요. 계속할까요?`)) return;
+    post(`/api/reports/${id}/group`, { target: +b.dataset.group, add_to_jira: !!key }, "grp-err");
+  }));
+  const syncGroup = () => {
+    const box = $("reject-group");
+    if (!box) return;
+    box.disabled = !(d.group_reasons || []).includes($("reject-template").value);
+    if (box.disabled) box.checked = false;
+  };
+  $("reject-template")?.addEventListener("change", syncGroup);
+  syncGroup();
+  $("ungroup")?.addEventListener("click", () => post(`/api/reports/${id}/ungroup`, null, "grp-err"));
+  document.querySelectorAll(".side a[data-id]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go({ view: "report", id: a.dataset.id }); }));
+  $("ov-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const reason = $("ov-reason").value.trim();
+    if (reason.length < 2) { $("act-err").textContent = "고친 이유를 2자 이상 적어 주세요."; $("ov-reason").focus(); return; }
+    post(`/api/reports/${id}/override`, { label: $("ov-label").value, priority: $("ov-prio").value, reason }, "act-err");
+  });
+  $("reject-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const template = $("reject-template").value, reason = $("reject-reason").value.trim();
+    if (template.startsWith("기타") && reason.length < 2) { $("act-err").textContent = "기타를 고르면 사유를 2자 이상 직접 적어 주세요."; $("reject-reason").focus(); return; }
+    send({ action: "reject", template, reason, with_group: !!$("reject-group")?.checked });
+  });
+  // Slack에서 처리해도 열어 둔 화면이 따라오도록 상태가 바뀌었을 때만 다시 그림 (반려 사유 입력 중에는 건드리지 않음)
+  const seen = `${d.status}|${d.updated}|${d.rounds}`;
+  const poll = async () => {
+    const form = $("reject-form");
+    if ((form && !form.hidden) || $("ov-reason")?.value.trim()) { timer = setTimeout(poll, 5000); return; }
+    try {
+      const n = await api(`/api/reports/${id}`);
+      if (`${n.status}|${n.updated}|${n.rounds}` !== seen) return viewReport();
+    } catch (e) { /* 다음 확인 때 다시 시도 */ }
+    timer = setTimeout(poll, ["queued", "analyzing", "registering"].includes(d.status) ? 3000 : 5000);
+  };
+  timer = setTimeout(poll, ["queued", "analyzing", "registering"].includes(d.status) ? 3000 : 5000);
+}
+
+// ---------- 지표 ----------
+async function viewMetrics() {
+  $("page").innerHTML = '<div class="panel skeleton" aria-label="불러오는 중"><span></span><span></span><span></span><span></span></div>';
+  let m;
+  try { m = await api("/api/metrics"); } catch (e) { $("page").innerHTML = `<div class="panel empty"><h2>지표를 불러오지 못했어요</h2><p class="err">${esc(e.message)}</p></div>`; return; }
+  if (!m.total) { $("page").innerHTML = '<div class="panel empty"><h2>아직 집계할 제보가 없어요</h2><p>Slack 제보가 쌓이면 여기에 숫자가 나타나요.</p></div>'; return; }
+  const dist = (title, obj, map = (k) => k) => {
+    const max = Math.max(...Object.values(obj), 1);
+    return `<div class="section"><h2>${title}</h2><div class="dist">${Object.entries(obj).map(([k, v]) => `<div class="dist-row"><span>${esc(map(k))}</span><span class="dist-bar"><i style="--w:${(v / max) * 100}%"></i></span><span class="num">${v}</span></div>`).join("")}</div></div>`;
+  };
+  $("page").innerHTML = `
+    <dl class="verdict-row figures">
+      <div><dt>전체 제보</dt><dd>${m.total}</dd></div>
+      <div><dt>정보 보완 응답</dt><dd>${m.asked ? Math.round((m.answered / m.asked) * 100) + "%" : "-"}</dd><span class="note">질문한 ${m.asked}건 중 ${m.answered}건</span></div>
+      <div><dt>처리까지 걸린 시간 (중앙값)</dt><dd>${m.median_minutes_to_close ?? "-"}${m.median_minutes_to_close != null ? "분" : ""}</dd><span class="note">처리 완료 ${m.closed}건</span></div>
+      <div><dt>분석 비용</dt><dd>$${m.cost_total}</dd><span class="note">건당 $${m.cost_avg ?? "-"}</span></div>
+    </dl>
+    <div class="dists">${dist("상태", m.by_status, (k) => STATUS[k] || k)}${dist("분류", m.by_label)}${dist("우선순위", m.by_priority)}</div>`;
+}
+
+// ---------- 분석 시험 ----------
+function viewTest() {
+  $("page").innerHTML = `<div class="shell">
+    <aside class="rail">
+      <p class="muted">제보를 분류·추출·스코어링하고, 알려진 이슈와 수정 버전을 조회해 연결합니다. 실제 분석이라 1회에 약 $0.002가 들어요.</p>
+      <div class="field"><label for="report">제보 입력</label><textarea id="report" placeholder="예: 아이폰 iOS 17, 앱 3.3.1에서 로그인 버튼을 누르면 앱이 꺼져요."></textarea></div>
+      <button class="key key--primary" id="run" type="button">분석하기</button>
+      <ol class="progress" id="steps" hidden aria-live="polite"><li>1. 분류와 추출</li><li>2. 스코어링과 이슈 조회</li></ol>
+      <p class="err" id="err" role="alert"></p>
+      <div class="section"><h2>샘플 제보</h2><ul class="samples" id="samples">${SAMPLES.map((s) => `<li><button type="button">${esc(s)}</button></li>`).join("")}</ul></div>
+    </aside>
+    <section class="result" id="result" aria-live="polite"><div class="panel empty"><h2>분석 결과</h2><p>제보를 입력하거나 샘플을 고르면 결과가 여기에 표시됩니다.</p></div></section></div>`;
+  let base = "";
+  async function run(text) {
+    text = text.trim(); if (!text) return;
+    $("run").disabled = true; $("err").textContent = ""; $("steps").hidden = false;
+    const steps = $("steps").querySelectorAll("li"); steps[0].className = "on"; steps[1].className = "";
+    $("result").innerHTML = '<div class="panel skeleton" aria-label="분석 중"><span></span><span></span><span></span><span></span></div>';
+    const t = setTimeout(() => { steps[0].className = ""; steps[1].className = "on"; }, 4000);
+    try {
+      const d = await api("/api/analyze", { method: "POST", body: JSON.stringify({ report: text }) });
+      base = text; $("result").innerHTML = resultHTML(d, base);
+      if (d.missing.length) {
+        $("fixslot").innerHTML = '<div class="fix"><input type="text" id="add" aria-label="보완 정보" placeholder="부족한 정보를 입력하세요 (예: 앱 버전 3.4.1, 윈도우 11)"><button class="key" id="readd" type="button">보완 후 다시 분석</button></div>';
+        $("readd").addEventListener("click", () => { const v = $("add").value.trim(); if (v) { $("report").value = base + "\n" + v; run($("report").value); } });
+      }
+    } catch (e) {
+      $("err").textContent = e.message + " 잠시 후 다시 시도하세요.";
+      $("result").innerHTML = '<div class="panel empty"><h2>분석하지 못했습니다</h2><p>입력한 제보는 그대로 남아 있습니다. 분석하기를 다시 눌러 주세요.</p></div>';
+    } finally { clearTimeout(t); $("steps").hidden = true; $("run").disabled = false; }
+  }
+  $("samples").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { $("report").value = b.textContent; run(b.textContent); }));
+  $("run").addEventListener("click", () => run($("report").value));
+}
+
+function route() {
+  clearInterval(timer); clearTimeout(timer);
+  const v = params().view || "reports";
+  document.querySelectorAll(".tabs a").forEach((a) => a.dataset.view === (v === "report" ? "reports" : v) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  ({ reports: viewReports, report: viewReport, metrics: viewMetrics, test: viewTest }[v] || viewReports)();
+}
+
+document.querySelectorAll(".tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); go({ view: a.dataset.view }); }));
+window.addEventListener("popstate", route);
+$("logout").addEventListener("click", async () => { await api("/api/logout", { method: "POST" }).catch(() => {}); location.href = "/login"; });
+api("/api/me").then((d) => { ME = d; $("me").textContent = `${d.username} (${d.role === "admin" ? "관리자" : "분류 담당자"})`; route(); });
+</script>
+</body>
+</html>

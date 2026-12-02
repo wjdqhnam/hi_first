@@ -1,0 +1,60 @@
+{"id": "clsLh-001", "report": "회의록 첨부를 누르면 다운로드가 0%에서 멈춰요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-002", "report": "결재 알림을 눌러도 해당 문서가 안 열리고 홈으로 가요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-003", "report": "프로필 사진을 바꿨는데 다른 사람에게는 예전 사진으로 보여요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-004", "report": "일정 초대 수락 버튼을 누르면 '권한 없음'이 떠요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-005", "report": "자동 저장 켜 놨는데 작성하던 결재 문서가 날아갔어요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-006", "report": "공지사항 목록이 빈 화면으로 나와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-007", "report": "메신저 파일 검색 결과가 0건으로 나와요. 분명히 파일이 있는데요.", "label": "버그", "acceptable": ["문의"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsLh-008", "report": "근태 메뉴에 들어가는 방법을 알려주세요. 눌러도 아무 반응이 없어요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "", "source": "수작업"}
+{"id": "clsLh-009", "report": "화상회의 녹화 버튼이 원래 있었는데 업데이트 후 안 보여요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "", "source": "수작업"}
+{"id": "clsLh-010", "report": "결재 문서 인쇄하면 마지막 페이지가 잘려요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-011", "report": "회의실 예약은 며칠 전부터 가능한가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-012", "report": "메신저 상태 메시지는 어디서 바꿔요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-013", "report": "앱 알림을 일시적으로 끄는 방법이 있나요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsLh-014", "report": "결재 문서 보존 기간이 어떻게 되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-015", "report": "PC 앱이랑 모바일 앱 동시에 로그인해도 되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-016", "report": "위젯 추가는 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-017", "report": "새 버전 3.5.0 업데이트 내용 미리 알 수 있나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-018", "report": "결재 문서에 댓글 기능이 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-019", "report": "회의실 예약할 때 자주 쓰는 회의실을 즐겨찾기하게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-020", "report": "메신저 읽음 표시를 끌 수 있게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-021", "report": "출장 신청서 양식을 모바일에서도 쓸 수 있게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-022", "report": "일정 색깔을 더 다양하게 고를 수 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsLh-023", "report": "매번 로그인할 때 회사 코드 입력하는 게 귀찮아요. 기억하게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "", "source": "수작업"}
+{"id": "clsLh-024", "report": "검색이 너무 느려서 불편해요. 더 빠르게 해 주세요.", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": "", "source": "수작업"}
+{"report": "급해요ㅠㅠ 일정 초대 수락하면 내 캘린더에 두 번 들어가요. 저만 그런가요? 확인 부탁드려요!", "label": "버그", "acceptable": [], "difficulty": "hard", "note": "질문 꼬리가 붙은 버그", "source": "생성", "id": "clsLh-025"}
+{"report": "@bug-helper 화상회의 녹화 기능은 언제 생기나요? 확인 부탁드려요!", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "출시 일정 질문", "source": "생성", "id": "clsLh-026"}
+{"report": "화상회의 녹화 기능은 언제 생기나요? ㅠㅠ", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "출시 일정 질문", "source": "생성", "id": "clsLh-027"}
+{"report": "제보합니다. 알림 설정에서 메신저 알림을 끄면 아이콘 위치가 조금 어긋나 보여요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-028"}
+{"report": "@bug-helper 일정을 길게 눌러 다른 날로 옮기면 아이콘 위치가 조금 어긋나 보여요. 해결 방법 있나요? 😭", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsLh-029"}
+{"report": "PDF 첨부를 열면 실패해요. 해결 방법 있나요? 😭", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsLh-030"}
+{"report": "공지사항을 열면 이상해요. '일시적인 오류가 발생했습니다'라고 떠요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-031"}
+{"report": "제보합니다. 일정을 길게 눌러 다른 날로 옮기면 이상해요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-032"}
+{"report": "안녕하세요, 영업팀입니다. PDF 첨부를 열면 실패해요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-033"}
+{"report": "메신저 채팅방을 나갔다가 다시 들어가면 실패해요. '일시적인 오류가 발생했습니다'라고 떠요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-034"}
+{"report": "저기요 공지사항을 열면 이상해요. 원래 이런 건가요? 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsLh-035"}
+{"report": "공지사항을 열면 아이콘 위치가 조금 어긋나 보여요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-036"}
+{"report": "제보합니다. 원래 되던 메신저 검색이 어제부터 안 돼요 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "되던 기능이 사라짐", "source": "생성", "id": "clsLh-037"}
+{"report": "혹시 메신저 채팅방을 나갔다가 다시 들어가면 이상해요. '일시적인 오류가 발생했습니다'라고 떠요. 빨리 봐 주세요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-038"}
+{"report": "결재 위임 설정 하는 법 좀 알려 주세요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-039"}
+{"report": "급해요ㅠㅠ 근태 기록 조회 관련 정책이 어떻게 되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-040"}
+{"report": "혹시 첨부파일 최대 용량 확인 기능은 원래 없는 건가요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "가능 여부 질문", "source": "생성", "id": "clsLh-041"}
+{"report": "제보합니다. 결재 위임 설정 관련 정책이 어떻게 되나요? 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-042"}
+{"report": "메신저 대화 백업 하는 법 좀 알려 주세요 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-043"}
+{"report": "안녕하세요, 영업팀입니다. 회의실 예약 취소 하는 법 좀 알려 주세요 빨리 봐 주세요.", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-044"}
+{"report": "제보합니다. 메신저 대화 백업 하는 법 좀 알려 주세요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-045"}
+{"report": "급해요ㅠㅠ 결재 위임 설정 하는 법 좀 알려 주세요 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-046"}
+{"report": "혹시 메신저 메시지 고정 기능 생기면 정말 편할 것 같아요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-047"}
+{"report": "@bug-helper 휴가 일정 팀 캘린더 자동 표시 가능한가요? 안 되면 추가해 주세요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 + 요청", "source": "생성", "id": "clsLh-048"}
+{"report": "저기요 휴가 일정 팀 캘린더 자동 표시 기능 생기면 정말 편할 것 같아요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-049"}
+{"report": "혹시 휴가 일정 팀 캘린더 자동 표시 기능이 없어서 너무 불편해요. 만들어 주세요 😭", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsLh-050"}
+{"report": "급해요ㅠㅠ 다음 업데이트에 파일 미리보기 확대 넣어 주세요 ㅠㅠ", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-051"}
+{"report": "혹시 파일 미리보기 확대 기능 생기면 정말 편할 것 같아요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-052"}
+{"report": "@bug-helper 다음 업데이트에 출퇴근 기록 엑셀 다운로드 넣어 주세요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-053"}
+{"report": "다음 업데이트에 휴가 일정 팀 캘린더 자동 표시 넣어 주세요 😭", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-054"}
+{"report": "휴가 일정 팀 캘린더 자동 표시 기능 생기면 정말 편할 것 같아요 ㅠㅠ", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsLh-055"}
+{"report": "도와주세요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsLh-056"}
+{"report": "@bug-helper 저만 그런가요?", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsLh-057"}
+{"report": "ㅠㅠ", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsLh-058"}
+{"report": "저만 그런가요?", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsLh-059"}
+{"report": "@bug-helper 도와주세요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsLh-060"}

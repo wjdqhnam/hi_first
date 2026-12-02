@@ -1,0 +1,80 @@
+{
+ "app": "WorkHub",
+ "latest": "3.4.2",
+ "releases": [
+  {
+   "version": "3.1.0",
+   "date": "2026-03-02",
+   "status": "출시",
+   "fixes": []
+  },
+  {
+   "version": "3.2.0",
+   "date": "2026-05-04",
+   "status": "출시",
+   "fixes": []
+  },
+  {
+   "version": "3.3.0",
+   "date": "2026-07-06",
+   "status": "출시",
+   "fixes": []
+  },
+  {
+   "version": "3.3.1",
+   "date": "2026-07-20",
+   "status": "출시",
+   "fixes": []
+  },
+  {
+   "version": "3.3.2",
+   "date": "2026-08-03",
+   "status": "출시",
+   "fixes": []
+  },
+  {
+   "version": "3.3.3",
+   "date": "2026-08-24",
+   "status": "출시",
+   "fixes": [
+    "BUG-101"
+   ]
+  },
+  {
+   "version": "3.4.0",
+   "date": "2026-09-28",
+   "status": "출시",
+   "fixes": [
+    "BUG-106",
+    "FR-202"
+   ]
+  },
+  {
+   "version": "3.4.1",
+   "date": "2026-10-19",
+   "status": "출시",
+   "fixes": [
+    "BUG-105"
+   ]
+  },
+  {
+   "version": "3.4.2",
+   "date": "2026-11-09",
+   "status": "출시",
+   "fixes": [
+    "BUG-103",
+    "BUG-108"
+   ]
+  },
+  {
+   "version": "3.5.0",
+   "date": "2026-12-14",
+   "status": "예정",
+   "fixes": [
+    "BUG-104",
+    "BUG-111",
+    "FR-201"
+   ]
+  }
+ ]
+}

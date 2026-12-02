@@ -1,0 +1,12 @@
+# 비밀값
+.env
+# 실행 중 생기는 DB·로그·담당자 수정 기록
+data/*.sqlite3*
+data/feedback.jsonl
+logs/
+# 외부 원본 데이터(Firefox·VS Code)와 그 원문이 담긴 평가 결과는 올리지 않음
+evaluation/datasets/real/
+evaluation/results/
+__pycache__/
+.venv/
+.hallmark/

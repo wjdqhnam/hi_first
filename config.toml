@@ -1,0 +1,62 @@
+# 고객사별 설정 (비밀값은 .env: SLACK_BOT_TOKEN, SLACK_APP_TOKEN, JIRA_EMAIL, JIRA_TOKEN)
+[slack]
+channels = []            # 접수 허용 채널 ID, 비우면 봇이 초대된 모든 채널 (DM은 항상 허용)
+ticket_emoji = "ticket"  # 🎫
+# 분류 담당자는 관리 웹 계정(tools/create_user.py create-user --slack)으로 관리. 등록·반려는 관리 웹에서만 함
+triage_channel = ""      # 담당자 알림 채널 ID (새 제보, 처리 기한 초과). 봇을 초대해 두어야 함. 비우면 알림을 보내지 않음
+
+[web]
+url = "http://127.0.0.1:8100"  # 담당자 알림에 붙이는 관리 웹 주소
+
+[analysis]
+max_questions = 2
+max_rounds = 3           # 답글로 다시 분석하는 최대 횟수
+debounce_sec = 10        # 연속 답글을 모았다가 한 번에 다시 분석
+history_interval_sec = 60
+dm_group_minutes = 5     # DM에서 이 시간 안에 이어 보낸 메시지는 같은 제보로 묶음
+max_images = 3           # 제보 하나에서 읽을 캡처 이미지 수
+pii_extra = [["사번", "(?<![A-Za-z0-9])[A-Z]\\d{5}(?!\\d)"]]
+periodic_sec = 120       # Jira 해결·답변 독촉·처리 기한을 확인하는 간격
+remind_hours = 48        # 질문 후 답이 없으면 이 시간 뒤 한 번 다시 물음
+close_days = 7           # 다시 물은 뒤에도 답이 없고 정보 완성도가 아래보다 낮으면 이 날수 뒤 자동으로 닫음
+close_below_completeness = 50
+
+[sla]
+hours = { P1 = 4, P2 = 24, P3 = 72, P4 = 168 }  # 접수부터 처리(등록·반려)까지 기한. 넘으면 관리 웹에 표시하고 담당자 채널에 경고
+
+[jira]
+mode = "real"            # mock | real
+project = "SCRUM"
+base_url = ""  # 비우면 .env의 JIRA_BASE_URL 사용 (예: https://회사.atlassian.net)
+# 프로젝트마다 이름이 다를 수 있음 (/bug-admin check 로 실제 이름 확인)
+issue_types = { "버그" = "작업", "개선 요청" = "작업", "기타" = "작업" }  # 이 프로젝트에는 에픽·Subtask·작업만 있음
+priorities = { P1 = "Highest", P2 = "High", P3 = "Medium", P4 = "Low" }
+
+[storage]
+db = "data/bot.sqlite3"
+
+[reject]
+# 반려할 때 고르는 사유 템플릿 (맨 아래에 "기타 (직접 입력)"이 자동으로 붙음)
+reasons = [
+  "이미 접수된 문제예요 (중복)",
+  "정상 동작이에요 (버그가 아니에요)",
+  "WorkHub와 무관한 문제예요. IT 지원팀(헬프데스크)에 문의해 주세요",
+  "재현되지 않아요. 다시 생기면 화면 캡처와 함께 새로 제보해 주세요",
+  "정보가 부족해요. 질문에 답해 주시면 다시 검토할게요",
+  "최신 버전에서 해결된 문제예요. 앱을 업데이트해 주세요",
+]
+# 같은 문제로 묶인 제보에도 함께 적용할 수 있는 사유 (문제 자체에 대한 사유만). 정보 부족·재현 안 됨처럼 제보마다 사정이 다른 사유는 넣지 않음
+group_reasons = [
+  "이미 접수된 문제예요 (중복)",
+  "정상 동작이에요 (버그가 아니에요)",
+  "WorkHub와 무관한 문제예요. IT 지원팀(헬프데스크)에 문의해 주세요",
+  "최신 버전에서 해결된 문제예요. 앱을 업데이트해 주세요",
+]
+
+[issues]
+source = "jira"          # jira: 실제 Jira의 알려진 이슈 | dummy: data/known_issues.json (평가용)
+label = "known-issue"    # 이 라벨이 붙은 Jira 이슈를 알려진 이슈로 봄
+ttl_sec = 300            # Jira에서 다시 읽는 간격
+
+[llm]
+backend = "claude_code"  # claude_code: Claude Code 헤드리스(구독 사용량) | api: Anthropic API(CLAUDE_API_KEY, 사용량만큼 과금)

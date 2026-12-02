@@ -1,0 +1,200 @@
+{"id": "clsL-001", "report": "로그인 버튼을 누르면 앱이 바로 꺼져요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-002", "report": "결재 버튼 누르면 하얀 화면만 나와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-003", "report": "엑셀로 내보내면 한글이 다 깨져요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-004", "report": "푸시 알림이 30분씩 늦게 와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-005", "report": "첨부파일 업로드하면 실패했다고 나와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-006", "report": "다크 모드에서 결재 문서 글자가 안 보여요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-007", "report": "화상회의에서 화면 공유하면 앱이 멈춰요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-008", "report": "사진 첨부하려고 갤러리 열면 앱이 종료돼요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-009", "report": "홈 화면 위젯 일정이 며칠째 그대로예요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-010", "report": "재부팅할 때마다 자동 로그인이 풀려요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-011", "report": "검색하면 어제 올린 문서가 안 나와요.", "label": "버그", "acceptable": ["문의"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-012", "report": "메신저에서 보낸 메시지 순서가 뒤죽박죽으로 보여요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-013", "report": "일정 시간이 9시간씩 밀려서 표시돼요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-014", "report": "앱 업데이트 후로 너무 느려졌어요.", "label": "버그", "acceptable": [], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-015", "report": "결재 문서를 저장했는데 다시 열면 내용이 비어 있어요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-016", "report": "알림 설정을 껐는데도 계속 알림이 와요.", "label": "버그", "acceptable": ["문의"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-017", "report": "결재선 저장 메뉴가 어제부터 사라졌어요. 원래 있었는데요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "메뉴 위치 문의처럼 보이지만 있던 기능이 사라짐", "source": "수작업"}
+{"id": "clsL-018", "report": "다크 모드 켜는 방법 알려주세요. 켰는데 글자가 안 보여요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 형태지만 실제 표시 오류 발생", "source": "수작업"}
+{"id": "clsL-019", "report": "로그인이 안 되는데 비밀번호를 바꿔서 그런 건가요?", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "원인 질문 형태지만 로그인 실패가 핵심", "source": "수작업"}
+{"id": "clsL-020", "report": "파일 미리보기가 안 돼요. 원래 안 되는 건가요?", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "가능 여부 질문 + 동작 안 함", "source": "수작업"}
+{"id": "clsL-021", "report": "회의실 예약 화면에서 날짜를 누르면 오류 코드 E-502가 떠요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-022", "report": "모바일에서 결재 승인 버튼이 화면 밖으로 잘려서 안 눌려요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-023", "report": "채팅방 나가기를 눌러도 다시 들어와져요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-024", "report": "Wi-Fi 바꾸면 앱이 계속 로딩만 해요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-025", "report": "PDF 첨부를 열면 빈 페이지만 보여요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-026", "report": "출퇴근 기록 버튼이 회색으로 눌리지 않아요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-027", "report": "일정 알림이 두 번씩 와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-028", "report": "결재 문서를 여러 건 한 번에 승인하는 기능이 갑자기 안 돼요.", "label": "버그", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "일괄 승인은 없는 기능이지만 제보는 고장으로 표현", "source": "수작업"}
+{"id": "clsL-029", "report": "결재선 저장은 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-030", "report": "다크 모드는 어디서 켜요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-031", "report": "PC 버전 설치 파일은 어디서 받나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-032", "report": "첨부파일 최대 용량이 얼마인가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-033", "report": "다음 업데이트는 언제 나오나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-034", "report": "외부 사람도 일정에 초대할 수 있나요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-035", "report": "퇴사자 메신저 대화 기록은 얼마나 보관되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-036", "report": "모바일에서 결재 서명 등록하는 법 알려주세요.", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-037", "report": "앱 버전은 어디서 확인하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-038", "report": "알림 소리를 바꿀 수 있나요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-039", "report": "3.4.2 버전에서 바뀐 게 뭐예요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-040", "report": "메신저 메시지 예약 전송 기능이 있나요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "기능 존재 여부 질문", "source": "수작업"}
+{"id": "clsL-041", "report": "회사 노트북 말고 개인 폰에도 깔아도 되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-042", "report": "결재 문서를 PDF로 저장하는 방법이 있나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-043", "report": "일정을 매주 반복되게 설정하는 기능이 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-044", "report": "결재 문서를 여러 건 한 번에 승인할 수 있게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-045", "report": "메신저에 메시지 예약 전송 기능을 추가해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-046", "report": "검색에서 첨부파일 안의 내용까지 찾아지면 좋겠어요.", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-047", "report": "알림을 시간대별로 끌 수 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-048", "report": "출퇴근 기록을 엑셀로 내려받게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-049", "report": "회의실 예약 화면에 빈 시간이 한눈에 보이면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-050", "report": "앱 글자 크기를 키울 수 있는 옵션이 필요해요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-051", "report": "결재선을 팀별로 공유할 수 있게 바꿔 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-052", "report": "모바일 위젯에 결재 대기 건수도 보여 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-053", "report": "다크 모드 좀 지원해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-054", "report": "채팅방 공지를 여러 개 고정할 수 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-055", "report": "로그인할 때마다 OTP 넣는 게 번거로워요. 한 번 인증하면 일주일은 유지되게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 고장이 아니라 동작 변경 요청", "source": "수작업"}
+{"id": "clsL-056", "report": "푸시 알림이 너무 자주 와서 불편해요. 중요 알림만 받게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "알림 문제처럼 보이지만 정상 동작에 대한 변경 요청", "source": "수작업"}
+{"id": "clsL-057", "report": "앱이 이상해요.", "label": "빈값", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-058", "report": "그거 또 그래요.", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "수작업"}
+{"id": "clsL-059", "report": "확인 부탁드립니다.", "label": "빈값", "acceptable": [], "difficulty": "easy", "note": "", "source": "수작업"}
+{"id": "clsL-060", "report": "안 돼요.", "label": "빈값", "acceptable": ["버그"], "difficulty": "medium", "note": "", "source": "수작업"}
+{"report": "로그인할 때마다 인증번호를 다시 받으라고 나오는데 정상인가요? 빨리 봐 주세요.", "label": "문의", "acceptable": ["버그"], "difficulty": "hard", "note": "정상 여부 질문", "source": "생성", "id": "clsL-061"}
+{"report": "결재 문서를 PDF로 저장하는 메뉴가 없어졌어요", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "있던 메뉴가 사라짐", "source": "생성", "id": "clsL-062"}
+{"report": "휴가 신청하면 팀장님께 알림이 안 가는 것 같아요. 원래 안 가는 건가요? 😭", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "기능 오류 의심 + 질문", "source": "생성", "id": "clsL-063"}
+{"report": "휴가 신청하면 팀장님께 알림이 안 가는 것 같아요. 원래 안 가는 건가요? 확인 부탁드려요!", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "기능 오류 의심 + 질문", "source": "생성", "id": "clsL-064"}
+{"report": "결재 알림이 너무 많이 와요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": "정상 동작인지 오류인지 애매", "source": "생성", "id": "clsL-065"}
+{"report": "메신저 글씨가 너무 작아서 잘 안 보여요 확인 부탁드려요!", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": "표시 문제처럼 보이지만 설정 요청", "source": "생성", "id": "clsL-066"}
+{"report": "제보합니다. 결재 알림이 너무 많이 와요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": "정상 동작인지 오류인지 애매", "source": "생성", "id": "clsL-067"}
+{"report": "결재 알림이 너무 많이 와요 확인 부탁드려요!", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": "정상 동작인지 오류인지 애매", "source": "생성", "id": "clsL-068"}
+{"report": "결재 문서를 PDF로 저장하는 메뉴가 없어졌어요 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "있던 메뉴가 사라짐", "source": "생성", "id": "clsL-069"}
+{"report": "@bug-helper 결재 알림이 너무 많이 와요", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": "정상 동작인지 오류인지 애매", "source": "생성", "id": "clsL-070"}
+{"report": "휴가 신청하면 팀장님께 알림이 안 가는 것 같아요. 원래 안 가는 건가요? ㅠㅠ", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "기능 오류 의심 + 질문", "source": "생성", "id": "clsL-071"}
+{"report": "혹시 휴가 신청서를 작성하고 제출을 누르면 입력한 내용이 전부 사라져요. 오류 코드 E-502가 나와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-072"}
+{"report": "원래 되던 결재선 저장이 어제부터 안 돼요 확인 부탁드려요!", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "되던 기능이 사라짐", "source": "생성", "id": "clsL-073"}
+{"report": "저기요 게시판에 글을 쓰고 등록하면 안 돼요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-074"}
+{"report": "주소록에서 이름을 검색하면 글자가 깨져서 보여요. 해결 방법 있나요? 확인 부탁드려요!", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsL-075"}
+{"report": "저기요 출근 버튼을 누르면 글자가 깨져서 보여요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-076"}
+{"report": "급해요ㅠㅠ 프로필 사진을 바꾸면 계속 로딩만 돼요. 원래 이런 건가요?", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-077"}
+{"report": "저기요 전자서명 등록 화면에서 서명을 그리고 저장하면 저장이 안 돼요. 해결 방법 있나요? 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsL-078"}
+{"report": "안녕하세요, 영업팀입니다. 결재 문서를 열면 계속 로딩만 돼요. 오류 코드 E-502가 나와요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-079"}
+{"report": "저기요 설문을 끝까지 작성하고 제출하면 저장이 안 돼요. 오류 코드 E-502가 나와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-080"}
+{"report": "근태 수정 요청을 보내면 계속 로딩만 돼요. '일시적인 오류가 발생했습니다'라고 떠요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-081"}
+{"report": "저기요 설문을 끝까지 작성하고 제출하면 글자가 깨져서 보여요. 화면 캡처 첨부할게요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-082"}
+{"report": "설문을 끝까지 작성하고 제출하면 아무 반응이 없어요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-083"}
+{"report": "주소록에서 이름을 검색하면 입력한 내용이 전부 사라져요. '일시적인 오류가 발생했습니다'라고 떠요. 확인 부탁드려요!", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-084"}
+{"report": "@bug-helper 전자서명 등록 화면에서 서명을 그리고 저장하면 글자가 깨져서 보여요. 원래 이런 건가요? 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-085"}
+{"report": "저기요 휴가 신청서를 작성하고 제출을 누르면 버튼 글자가 살짝 겹쳐 보여요. 원래 이런 건가요? 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-086"}
+{"report": "급해요ㅠㅠ 보고서 메뉴 > 내보내기 > 엑셀을 고르면 글자가 깨져서 보여요. 'Network Error' 문구가 보여요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-087"}
+{"report": "급해요ㅠㅠ 설문을 끝까지 작성하고 제출하면 아무 반응이 없어요. 화면 캡처 첨부할게요. 확인 부탁드려요!", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-088"}
+{"report": "@bug-helper 일정 탭 → 새 일정 → 저장을 누르면 계속 로딩만 돼요. 해결 방법 있나요? 확인 부탁드려요!", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsL-089"}
+{"report": "결재 문서를 열면 버튼 글자가 살짝 겹쳐 보여요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-090"}
+{"report": "제보합니다. 회의실 예약 화면에서 날짜를 누르면 앱이 바로 꺼져요. 원래 이런 건가요? 😭", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-091"}
+{"report": "제보합니다. 프로필 사진을 바꾸면 저장이 안 돼요. 화면 캡처 첨부할게요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-092"}
+{"report": "급해요ㅠㅠ 원래 되던 출근 체크 버튼이 어제부터 안 돼요", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "되던 기능이 사라짐", "source": "생성", "id": "clsL-093"}
+{"report": "게시판에 글을 쓰고 등록하면 아무 반응이 없어요. 원래 이런 건가요? 확인 부탁드려요!", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-094"}
+{"report": "게시판에 글을 쓰고 등록하면 입력한 내용이 전부 사라져요. 원래 이런 건가요?", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-095"}
+{"report": "결재 문서를 열면 입력한 내용이 전부 사라져요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-096"}
+{"report": "혹시 근태 수정 요청을 보내면 하얀 화면만 나와요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-097"}
+{"report": "저기요 프로필 사진을 바꾸면 저장이 안 돼요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-098"}
+{"report": "A: 게시판에 글을 쓰고 등록하면 버튼 글자가 살짝 겹쳐 보여요\nB: 저도 그래요\nA: 확인 부탁드려요", "label": "버그", "acceptable": [], "difficulty": "medium", "note": "스레드형", "source": "생성", "id": "clsL-099"}
+{"report": "혹시 일정 탭 → 새 일정 → 저장을 누르면 계속 로딩만 돼요. 화면 캡처 첨부할게요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-100"}
+{"report": "제보합니다. 근태 수정 요청을 보내면 입력한 내용이 전부 사라져요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-101"}
+{"report": "제보합니다. 일정 탭 → 새 일정 → 저장을 누르면 안 돼요. 'Network Error' 문구가 보여요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-102"}
+{"report": "제보합니다. 화상회의에 들어가면 계속 로딩만 돼요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-103"}
+{"report": "제보합니다. 일정 탭 → 새 일정 → 저장을 누르면 저장이 안 돼요. 오류 코드 E-502가 나와요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-104"}
+{"report": "@bug-helper 화상회의에 들어가면 하얀 화면만 나와요. 'Network Error' 문구가 보여요. 확인 부탁드려요!", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-105"}
+{"report": "@bug-helper 근태 수정 요청을 보내면 아무 반응이 없어요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-106"}
+{"report": "혹시 주소록에서 이름을 검색하면 앱이 바로 꺼져요. 'Network Error' 문구가 보여요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-107"}
+{"report": "저기요 회의실 예약 화면에서 날짜를 누르면 하얀 화면만 나와요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-108"}
+{"report": "@bug-helper 주소록에서 이름을 검색하면 계속 로딩만 돼요. 해결 방법 있나요? 왜 그런 걸까요", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsL-109"}
+{"report": "메신저에서 파일을 보내면 저장이 안 돼요. 해결 방법 있나요? 왜 그런 걸까요", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "방법 질문 + 이상 동작", "source": "생성", "id": "clsL-110"}
+{"report": "화상회의에 들어가면 저장이 안 돼요. 빨리 봐 주세요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-111"}
+{"report": "급해요ㅠㅠ 전자서명 등록 화면에서 서명을 그리고 저장하면 하얀 화면만 나와요. 😭", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-112"}
+{"report": "출근 버튼을 누르면 아무 반응이 없어요. 화면 캡처 첨부할게요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-113"}
+{"report": "메신저 알림 끄기 어떻게 하나요? 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-114"}
+{"report": "저기요 외부인 일정 초대 하려면 어디로 들어가야 해요? 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-115"}
+{"report": "메신저 알림 끄기 메뉴는 어디 있나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-116"}
+{"report": "제보합니다. 외부인 일정 초대 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-117"}
+{"report": "@bug-helper 서명 이미지 등록 메뉴는 어디 있나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-118"}
+{"report": "@bug-helper 주소록 내보내기 하려면 어디로 들어가야 해요? 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-119"}
+{"report": "주소록 내보내기 메뉴는 어디 있나요? 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-120"}
+{"report": "급해요ㅠㅠ 상태 메시지 바꾸기 하려면 어디로 들어가야 해요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-121"}
+{"report": "휴가 잔여 일수 확인 하려면 어디로 들어가야 해요? 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-122"}
+{"report": "외부인 일정 초대 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-123"}
+{"report": "제보합니다. 메신저 알림 끄기 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-124"}
+{"report": "제보합니다. 일정 공유 하려면 어디로 들어가야 해요? 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-125"}
+{"report": "외부인 일정 초대 하려면 어디로 들어가야 해요? 확인 부탁드려요!", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-126"}
+{"report": "제보합니다. 비밀번호 변경 어떻게 하나요? 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-127"}
+{"report": "휴가 잔여 일수 확인 기능은 원래 없는 건가요? 왜 그런 걸까요", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "가능 여부 질문", "source": "생성", "id": "clsL-128"}
+{"report": "제보합니다. 일정 공유 하려면 어디로 들어가야 해요? 확인 부탁드려요!", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-129"}
+{"report": "제보합니다. PC와 모바일 동시 로그인 하려면 어디로 들어가야 해요? 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-130"}
+{"report": "혹시 휴가 잔여 일수 확인 하려면 어디로 들어가야 해요? 확인 부탁드려요!", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-131"}
+{"report": "상태 메시지 바꾸기 기능은 원래 없는 건가요? 빨리 봐 주세요.", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "가능 여부 질문", "source": "생성", "id": "clsL-132"}
+{"report": "급해요ㅠㅠ 상태 메시지 바꾸기 메뉴는 어디 있나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-133"}
+{"report": "비밀번호 변경 어떻게 하나요? 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-134"}
+{"report": "저기요 메신저 알림 끄기 메뉴는 어디 있나요? 확인 부탁드려요!", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-135"}
+{"report": "저기요 PC와 모바일 동시 로그인 방법 아시는 분 계신가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-136"}
+{"report": "급해요ㅠㅠ 앱 업데이트 메뉴는 어디 있나요? 빨리 봐 주세요.", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-137"}
+{"report": "안녕하세요, 영업팀입니다. 일정 공유 가능한가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-138"}
+{"report": "제보합니다. PC와 모바일 동시 로그인 가능한가요? 왜 그런 걸까요", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-139"}
+{"report": "안녕하세요, 영업팀입니다. 상태 메시지 바꾸기 방법 아시는 분 계신가요? ㅠㅠ", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-140"}
+{"report": "@bug-helper 휴가 잔여 일수 확인 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-141"}
+{"report": "부재 설정 어떻게 하나요? ㅠㅠ", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-142"}
+{"report": "급해요ㅠㅠ 외부인 일정 초대 기능은 원래 없는 건가요? ㅠㅠ", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "가능 여부 질문", "source": "생성", "id": "clsL-143"}
+{"report": "제보합니다. 서명 이미지 등록 기능은 원래 없는 건가요? 왜 그런 걸까요", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "가능 여부 질문", "source": "생성", "id": "clsL-144"}
+{"report": "PC와 모바일 동시 로그인 가능한가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-145"}
+{"report": "서명 이미지 등록 가능한가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-146"}
+{"report": "@bug-helper 외부인 일정 초대 하려면 어디로 들어가야 해요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-147"}
+{"report": "주소록 내보내기 방법 아시는 분 계신가요? 😭", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-148"}
+{"report": "결재 문서 템플릿 저장 되게 해 주실 수 있을까요?", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-149"}
+{"report": "결재 문서 템플릿 저장 기능이 있으면 좋겠어요 ㅠㅠ", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-150"}
+{"report": "혹시 일정 반복 설정 가능한가요? 안 되면 추가해 주세요 ㅠㅠ", "label": "개선 요청", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 + 요청", "source": "생성", "id": "clsL-151"}
+{"report": "저기요 결재 문서 템플릿 저장 되게 해 주실 수 있을까요?", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-152"}
+{"report": "혹시 회의록 자동 저장 기능이 있으면 좋겠어요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-153"}
+{"report": "제보합니다. 일정 반복 설정 기능이 없어서 너무 불편해요. 만들어 주세요 확인 부탁드려요!", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsL-154"}
+{"report": "결재 문서 템플릿 저장 꼭 만들어 주세요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-155"}
+{"report": "제보합니다. 다크 모드 꼭 만들어 주세요 ㅠㅠ", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-156"}
+{"report": "@bug-helper 읽음 확인 끄기 되게 해 주실 수 있을까요?", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-157"}
+{"report": "주소록 즐겨찾기 기능이 있으면 좋겠어요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-158"}
+{"report": "급해요ㅠㅠ 결재 문서 일괄 승인 되게 해 주실 수 있을까요?", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-159"}
+{"report": "급해요ㅠㅠ 일정 반복 설정 기능이 없어서 너무 불편해요. 만들어 주세요 ㅠㅠ", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsL-160"}
+{"report": "혹시 알림 받는 시간대 설정 가능한가요? 안 되면 추가해 주세요", "label": "개선 요청", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 + 요청", "source": "생성", "id": "clsL-161"}
+{"report": "혹시 근태 월별 통계 가능한가요? 안 되면 추가해 주세요 왜 그런 걸까요", "label": "개선 요청", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 + 요청", "source": "생성", "id": "clsL-162"}
+{"report": "메신저에 message scheduling 기능 추가해 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "medium", "note": "한영 혼용", "source": "생성", "id": "clsL-163"}
+{"report": "혹시 결재 문서 템플릿 저장 기능이 있으면 좋겠어요 확인 부탁드려요!", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-164"}
+{"report": "안녕하세요, 영업팀입니다. 구글 캘린더 연동 가능한가요? 안 되면 추가해 주세요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 + 요청", "source": "생성", "id": "clsL-165"}
+{"report": "@bug-helper 결재 문서 일괄 승인 기능 추가해 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-166"}
+{"report": "Please add a dark mode option", "label": "개선 요청", "acceptable": [], "difficulty": "medium", "note": "한영 혼용", "source": "생성", "id": "clsL-167"}
+{"report": "급해요ㅠㅠ 메시지 예약 전송 기능이 있으면 좋겠어요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-168"}
+{"report": "회의록 자동 저장 기능 추가해 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-169"}
+{"report": "안녕하세요, 영업팀입니다. 다크 모드 꼭 만들어 주세요 왜 그런 걸까요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-170"}
+{"report": "It would be nice to export 근태 to Excel", "label": "개선 요청", "acceptable": [], "difficulty": "medium", "note": "한영 혼용", "source": "생성", "id": "clsL-171"}
+{"report": "제보합니다. 다크 모드 기능이 없어서 너무 불편해요. 만들어 주세요 빨리 봐 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsL-172"}
+{"report": "제보합니다. 결재 문서 템플릿 저장 기능이 없어서 너무 불편해요. 만들어 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsL-173"}
+{"report": "다크 모드 기능 추가해 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-174"}
+{"report": "안녕하세요, 영업팀입니다. 일정 반복 설정 기능이 없어서 너무 불편해요. 만들어 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsL-175"}
+{"report": "주소록 즐겨찾기 기능이 있으면 좋겠어요 확인 부탁드려요!", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-176"}
+{"report": "제보합니다. 결재 문서 일괄 승인 기능이 있으면 좋겠어요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-177"}
+{"report": "@bug-helper 회의록 자동 저장 가능한가요? 안 되면 추가해 주세요 확인 부탁드려요!", "label": "개선 요청", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 + 요청", "source": "생성", "id": "clsL-178"}
+{"report": "급해요ㅠㅠ 다크 모드 꼭 만들어 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-179"}
+{"report": "근태 월별 통계 되게 해 주실 수 있을까요? 확인 부탁드려요!", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-180"}
+{"report": "혹시 결재 문서 일괄 승인 되게 해 주실 수 있을까요? ㅠㅠ", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-181"}
+{"report": "이거 왜 이래요?", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-182"}
+{"report": "@bug-helper 앱이 이상해요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-183"}
+{"report": "그거 좀 봐 주세요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-184"}
+{"report": "이거 맞나요?", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-185"}
+{"report": "@bug-helper 또 그래요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-186"}
+{"report": "확인 좀 부탁드려요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-187"}
+{"report": "또 그래요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-188"}
+{"report": "@bug-helper", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-189"}
+{"report": "@bug-helper 이거 맞나요?", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-190"}
+{"report": "저기요 결재 문서를 PDF로 저장하는 메뉴가 없어졌어요 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "있던 메뉴가 사라짐", "source": "생성", "id": "clsL-191"}
+{"report": "안녕하세요, 영업팀입니다. 원래 되던 출근 체크 버튼이 어제부터 안 돼요", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "되던 기능이 사라짐", "source": "생성", "id": "clsL-192"}
+{"report": "안녕하세요, 영업팀입니다. 근태 수정 요청을 보내면 저장이 안 돼요. 원래 이런 건가요? 빨리 봐 주세요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": "질문 형태지만 이상 동작", "source": "생성", "id": "clsL-193"}
+{"report": "혹시 출근 버튼을 누르면 하얀 화면만 나와요. 화면 캡처 첨부할게요. ㅠㅠ", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-194"}
+{"report": "급해요ㅠㅠ 일정 공유 기능은 원래 없는 건가요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "hard", "note": "가능 여부 질문", "source": "생성", "id": "clsL-195"}
+{"report": "일정 공유 가능한가요? ㅠㅠ", "label": "문의", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-196"}
+{"report": "혹시 결재 문서 일괄 승인 기능이 없어서 너무 불편해요. 만들어 주세요", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": "불편 호소지만 원래 없는 기능", "source": "생성", "id": "clsL-197"}
+{"report": "제보합니다. 읽음 확인 끄기 꼭 만들어 주세요 😭", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-198"}
+{"report": "급해요ㅠㅠ 보고서 메뉴 > 내보내기 > 엑셀을 고르면 하얀 화면만 나와요. 왜 그런 걸까요", "label": "버그", "acceptable": [], "difficulty": "easy", "note": "", "source": "생성", "id": "clsL-199"}
+{"report": "앱이 이상해요", "label": "빈값", "acceptable": [], "difficulty": "medium", "note": "", "source": "생성", "id": "clsL-200"}

@@ -1,0 +1,326 @@
+{
+ "issues": [
+  {
+   "id": "BUG-101",
+   "type": "버그",
+   "title": "iOS에서 로그인 직후 앱 강제 종료",
+   "component": "로그인",
+   "platforms": [
+    "iOS"
+   ],
+   "keywords": [
+    "로그인",
+    "강제 종료",
+    "꺼짐",
+    "크래시"
+   ],
+   "affected_from": "3.3.0",
+   "affected_to": "3.3.2",
+   "fixed_in": "3.3.3",
+   "status": "해결됨",
+   "workaround": "3.3.3 이상으로 업데이트"
+  },
+  {
+   "id": "BUG-102",
+   "type": "버그",
+   "title": "50MB 이상 첨부파일 업로드 실패",
+   "component": "첨부파일",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Web"
+   ],
+   "keywords": [
+    "첨부",
+    "업로드",
+    "파일",
+    "실패",
+    "용량"
+   ],
+   "affected_from": "3.2.0",
+   "affected_to": null,
+   "fixed_in": null,
+   "status": "조사 중",
+   "workaround": "50MB 미만으로 나눠서 업로드"
+  },
+  {
+   "id": "BUG-103",
+   "type": "버그",
+   "title": "Android 푸시 알림 지연",
+   "component": "알림",
+   "platforms": [
+    "Android"
+   ],
+   "keywords": [
+    "푸시",
+    "알림",
+    "지연",
+    "늦게"
+   ],
+   "affected_from": "3.4.0",
+   "affected_to": "3.4.1",
+   "fixed_in": "3.4.2",
+   "status": "해결됨",
+   "workaround": "3.4.2 이상으로 업데이트"
+  },
+  {
+   "id": "BUG-104",
+   "type": "버그",
+   "title": "macOS 다크 모드에서 결재 문서 글자가 보이지 않음",
+   "component": "결재",
+   "platforms": [
+    "macOS"
+   ],
+   "keywords": [
+    "다크 모드",
+    "글자",
+    "안 보임",
+    "결재 문서",
+    "검은"
+   ],
+   "affected_from": "3.4.0",
+   "affected_to": null,
+   "fixed_in": "3.5.0",
+   "status": "수정 중",
+   "workaround": "라이트 모드로 전환"
+  },
+  {
+   "id": "BUG-105",
+   "type": "버그",
+   "title": "웹에서 결재 버튼 클릭 시 흰 화면 (Chrome 120 이상)",
+   "component": "결재",
+   "platforms": [
+    "Web"
+   ],
+   "keywords": [
+    "결재 버튼",
+    "흰 화면",
+    "하얀 화면",
+    "크롬"
+   ],
+   "affected_from": "3.4.0",
+   "affected_to": "3.4.0",
+   "fixed_in": "3.4.1",
+   "status": "해결됨",
+   "workaround": "3.4.1 이상으로 업데이트 또는 엣지 사용"
+  },
+  {
+   "id": "BUG-106",
+   "type": "버그",
+   "title": "엑셀 내보내기 시 한글 깨짐",
+   "component": "내보내기",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "Web"
+   ],
+   "keywords": [
+    "엑셀",
+    "내보내기",
+    "한글",
+    "깨짐"
+   ],
+   "affected_from": "3.1.0",
+   "affected_to": "3.3.3",
+   "fixed_in": "3.4.0",
+   "status": "해결됨",
+   "workaround": "3.4.0 이상으로 업데이트"
+  },
+  {
+   "id": "BUG-107",
+   "type": "버그",
+   "title": "Windows 화상회의 화면 공유 시 앱 멈춤",
+   "component": "화상회의",
+   "platforms": [
+    "Windows"
+   ],
+   "keywords": [
+    "화상회의",
+    "화면 공유",
+    "멈춤",
+    "응답 없음"
+   ],
+   "affected_from": "3.3.0",
+   "affected_to": null,
+   "fixed_in": null,
+   "status": "조사 중",
+   "workaround": "웹 버전에서 화면 공유"
+  },
+  {
+   "id": "BUG-108",
+   "type": "버그",
+   "title": "Android 14에서 사진 첨부 시 앱 종료",
+   "component": "첨부파일",
+   "platforms": [
+    "Android"
+   ],
+   "keywords": [
+    "사진",
+    "첨부",
+    "꺼짐",
+    "종료",
+    "갤러리"
+   ],
+   "affected_from": "3.4.0",
+   "affected_to": "3.4.1",
+   "fixed_in": "3.4.2",
+   "status": "해결됨",
+   "workaround": "3.4.2 이상으로 업데이트"
+  },
+  {
+   "id": "BUG-109",
+   "type": "버그",
+   "title": "iOS 홈 화면 위젯의 일정이 갱신되지 않음",
+   "component": "위젯",
+   "platforms": [
+    "iOS"
+   ],
+   "keywords": [
+    "위젯",
+    "일정",
+    "갱신",
+    "업데이트 안 됨"
+   ],
+   "affected_from": "3.4.0",
+   "affected_to": null,
+   "fixed_in": null,
+   "status": "조사 중",
+   "workaround": "앱을 한 번 열면 갱신됨"
+  },
+  {
+   "id": "BUG-110",
+   "type": "버그",
+   "title": "통합 검색에서 첨부파일 내용이 검색되지 않음",
+   "component": "검색",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "keywords": [
+    "검색",
+    "첨부파일 내용",
+    "안 나옴"
+   ],
+   "affected_from": "3.1.0",
+   "affected_to": null,
+   "fixed_in": null,
+   "status": "보류",
+   "workaround": "파일 이름으로 검색"
+  },
+  {
+   "id": "BUG-111",
+   "type": "버그",
+   "title": "Windows 재부팅 후 자동 로그인이 풀림",
+   "component": "로그인",
+   "platforms": [
+    "Windows"
+   ],
+   "keywords": [
+    "자동 로그인",
+    "재부팅",
+    "로그아웃",
+    "풀림"
+   ],
+   "affected_from": "3.4.1",
+   "affected_to": null,
+   "fixed_in": "3.5.0",
+   "status": "수정 중",
+   "workaround": "로그인 상태 유지 옵션 다시 체크"
+  },
+  {
+   "id": "FR-201",
+   "type": "개선 요청",
+   "title": "일정 반복 설정(매주/매월)",
+   "component": "일정",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "keywords": [
+    "일정",
+    "반복",
+    "매주",
+    "매월"
+   ],
+   "affected_from": null,
+   "affected_to": null,
+   "fixed_in": "3.5.0",
+   "status": "개발 예정",
+   "workaround": ""
+  },
+  {
+   "id": "FR-202",
+   "type": "개선 요청",
+   "title": "다크 모드 지원",
+   "component": "설정",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "keywords": [
+    "다크 모드",
+    "어두운 테마"
+   ],
+   "affected_from": null,
+   "affected_to": null,
+   "fixed_in": "3.4.0",
+   "status": "출시됨",
+   "workaround": ""
+  },
+  {
+   "id": "FR-203",
+   "type": "개선 요청",
+   "title": "결재 문서 일괄 승인",
+   "component": "결재",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "keywords": [
+    "일괄 승인",
+    "결재",
+    "여러 건"
+   ],
+   "affected_from": null,
+   "affected_to": null,
+   "fixed_in": null,
+   "status": "검토 중",
+   "workaround": ""
+  },
+  {
+   "id": "FR-204",
+   "type": "개선 요청",
+   "title": "메신저 메시지 예약 전송",
+   "component": "메신저",
+   "platforms": [
+    "Windows",
+    "macOS",
+    "iOS",
+    "Android",
+    "Web"
+   ],
+   "keywords": [
+    "예약 전송",
+    "메시지",
+    "메신저"
+   ],
+   "affected_from": null,
+   "affected_to": null,
+   "fixed_in": null,
+   "status": "검토 중",
+   "workaround": ""
+  }
+ ]
+}

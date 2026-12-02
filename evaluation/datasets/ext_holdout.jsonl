@@ -1,0 +1,15 @@
+{"id": "exth-001", "report": "갤럭시 Z 플립5, 안드로이드 14, 앱 3.4.2에서 결재 알림 누르면 홈으로 가요.", "env": ["갤럭시 Z 플립5", "안드로이드 14", "Android 14"], "env_forbid": [], "app_version": "3.4.2", "steps": ["결재 알림 누름"], "tags": []}
+{"id": "exth-002", "report": "앱 버전 3.3 쓰다가 3.4.1로 올렸는데 그 뒤로 공지사항이 빈 화면이에요. 아이폰 14, iOS 17.6.", "env": ["아이폰 14", "iOS 17.6"], "env_forbid": [], "app_version": "3.4.1", "steps": ["3.4.1로 업데이트"], "tags": ["old_version"]}
+{"id": "exth-003", "report": "크롬 말고 엣지 120에서만 회의록 다운로드가 0%에서 멈춰요.", "env": ["엣지 120", "Edge 120"], "env_forbid": ["크롬", "chrome"], "app_version": "", "steps": ["회의록 다운로드"], "tags": ["negation"]}
+{"id": "exth-004", "report": "macOS 14.5 맥북 프로에서 PC 앱 3.4.0 설치 후 첫 실행 시 흰 화면", "env": ["macOS 14.5", "맥북 프로"], "env_forbid": [], "app_version": "3.4.0", "steps": ["PC 앱 설치", "첫 실행"], "tags": []}
+{"id": "exth-005", "report": "윈도우 10이었는데 지난주에 11로 바꿨어요. 3.4.2 앱에서 인쇄하면 마지막 장이 잘려요.", "env": ["윈도우 11", "Windows 11", "11"], "env_forbid": ["윈도우 10", "windows 10"], "app_version": "3.4.2", "steps": ["인쇄"], "tags": ["old_os"]}
+{"id": "exth-006", "report": "앱은 3.4.1이고요, 1. 근태 메뉴 2. 출근 버튼 3. 위치 권한 허용 → 그다음 아무 반응 없음. 아이폰 SE.", "env": ["아이폰 SE"], "env_forbid": [], "app_version": "3.4.1", "steps": ["근태 메뉴", "출근 버튼", "위치 권한 허용"], "tags": []}
+{"id": "exth-007", "report": "근태 메뉴가 안 열려요.", "env": [], "env_forbid": [], "app_version": "", "steps": ["근태 메뉴 열기"], "tags": ["vague"]}
+{"id": "exth-008", "report": "버전 3.4.2 (빌드 2201), iPadOS 18, 화상회의 녹화 버튼이 안 보여요.", "env": ["iPadOS 18"], "env_forbid": [], "app_version": "3.4.2", "steps": [], "tags": ["build_trap"]}
+{"id": "exth-009", "report": "WorkHub 3.2 쓰는 윈도우 PC에서 결재 문서 인쇄하면 잘려요.", "env": ["윈도우", "Windows"], "env_forbid": [], "app_version": "3.2.0", "steps": ["결재 문서 인쇄"], "tags": ["version_partial"]}
+{"id": "exth-010", "report": "Safari로 웹 쓰는데 iOS는 17.4예요. 앱 버전은 몰라요. 로그인하면 계속 로그인 화면으로 돌아와요.", "env": ["Safari", "사파리", "iOS 17.4"], "env_forbid": [], "app_version": "", "steps": ["로그인"], "tags": []}
+{"id": "exth-011", "report": "프로필 사진 바꿨는데 남들한테 예전 사진으로 보인대요.", "env": [], "env_forbid": [], "app_version": "", "steps": ["프로필 사진 변경"], "tags": []}
+{"id": "exth-012", "report": "Android 13 / 앱 3.4.0 / 갤럭시 A54 / 메신저 → 파일 탭 → 검색창에 파일명 입력 → 결과 0건", "env": ["Android 13", "갤럭시 A54"], "env_forbid": [], "app_version": "3.4.0", "steps": ["메신저", "파일 탭", "검색창에 파일명 입력"], "tags": []}
+{"id": "exth-013", "report": "3.4.2인 줄 알았는데 확인해 보니 3.4.1이네요. 윈도우 11에서 자동 저장한 결재 문서가 사라져요.", "env": ["윈도우 11", "Windows 11"], "env_forbid": [], "app_version": "3.4.1", "steps": ["결재 문서 자동 저장"], "tags": ["corrected"]}
+{"id": "exth-014", "report": "회사 노트북(윈도우 11)에서는 되고 집 맥북(macOS 15)에서만 일정 초대 수락이 안 돼요. 앱 3.4.2.", "env": ["macOS 15", "맥북"], "env_forbid": ["윈도우", "windows"], "app_version": "3.4.2", "steps": ["일정 초대 수락"], "tags": ["other_device"]}
+{"id": "exth-015", "report": "앱이 자주 꺼져요.", "env": [], "env_forbid": [], "app_version": "", "steps": [], "tags": ["vague"]}

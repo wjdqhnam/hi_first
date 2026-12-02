@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>버그 제보 관리 로그인</title>
+<meta name="description" content="버그 제보 관리 웹 로그인">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/app.css?v=APPVER">
+</head>
+<body>
+<main class="login">
+  <form class="panel login-form" id="form">
+    <h1>버그 제보 관리</h1>
+    <p class="muted">분류 담당자와 관리자만 들어올 수 있어요.</p>
+    <div class="field"><label for="username">아이디</label><input type="text" id="username" autocomplete="username" required></div>
+    <div class="field"><label for="password">비밀번호</label><input type="password" id="password" autocomplete="current-password" required></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="key key--primary" type="submit" id="submit">로그인</button>
+  </form>
+</main>
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("submit"), err = document.getElementById("err");
+  btn.disabled = true; err.textContent = "";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: document.getElementById("username").value, password: document.getElementById("password").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || "로그인하지 못했어요.");
+    location.href = "/";
+  } catch (x) { err.textContent = x.message; } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>

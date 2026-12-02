@@ -1,0 +1,40 @@
+{"id": "ext-001", "report": "아이폰 iOS 17, 앱 3.3.1에서 로그인 버튼을 누르면 바로 꺼져요.", "env": ["iOS 17"], "env_forbid": [], "app_version": "3.3.1", "steps": ["로그인 버튼 누름"], "tags": []}
+{"id": "ext-002", "report": "갤럭시 S23(안드로이드 14), 앱 3.4.1에서 일정 탭 → 새 일정 → 저장 누르면 꺼져요.", "env": ["갤럭시 S23", "안드로이드 14", "Android 14"], "env_forbid": [], "app_version": "3.4.1", "steps": ["일정 탭", "새 일정", "저장 누름"], "tags": []}
+{"id": "ext-003", "report": "윈도우 11, 앱 3.4.2에서 보고서 메뉴 > 내보내기 > 엑셀 선택하면 한글이 깨져요.", "env": ["윈도우 11", "Windows 11"], "env_forbid": [], "app_version": "3.4.2", "steps": ["보고서 메뉴", "내보내기", "엑셀 선택"], "tags": []}
+{"id": "ext-004", "report": "첨부파일 올리면 실패해요.", "env": [], "env_forbid": [], "app_version": "", "steps": ["첨부파일 업로드"], "tags": ["vague"]}
+{"id": "ext-005", "report": "크롬 120에서 웹 버전 결재함 들어가서 결재 버튼 누르면 하얀 화면이에요. 앱 버전은 3.4.0이요.", "env": ["크롬 120", "Chrome 120"], "env_forbid": [], "app_version": "3.4.0", "steps": ["결재함 진입", "결재 버튼 누름"], "tags": []}
+{"id": "ext-006", "report": "맥북에서 다크 모드 켜고 결재 문서 열면 글자가 안 보여요.", "env": ["맥북"], "env_forbid": [], "app_version": "", "steps": ["다크 모드 켬", "결재 문서 열기"], "tags": ["device_only"]}
+{"id": "ext-007", "report": "iOS 17.5 쓰는데 앱은 최신이에요. 위젯 일정이 안 바뀌어요.", "env": ["iOS 17.5"], "env_forbid": [], "app_version": "", "steps": [], "tags": ["version_word"]}
+{"id": "ext-008", "report": "v3.4 쓰고 있고 윈도우 10이에요. 화상회의에서 화면 공유 누르면 멈춰요.", "env": ["윈도우 10", "Windows 10"], "env_forbid": [], "app_version": "3.4.0", "steps": ["화상회의에서 화면 공유 누름"], "tags": ["version_partial"]}
+{"id": "ext-009", "report": "Android 14, 3.4.2 버전입니다. 푸시 알림이 30분 늦게 와요.", "env": ["Android 14", "안드로이드 14"], "env_forbid": [], "app_version": "3.4.2", "steps": [], "tags": []}
+{"id": "ext-010", "report": "앱 버전 3.3.2, 아이패드 iPadOS 17에서 로그인하면 꺼짐", "env": ["iPadOS 17", "아이패드"], "env_forbid": [], "app_version": "3.3.2", "steps": ["로그인"], "tags": []}
+{"id": "ext-011", "report": "iOS 17에서 로그인하면 꺼져요.", "env": ["iOS 17"], "env_forbid": [], "app_version": "", "steps": ["로그인"], "tags": ["os_version_trap"]}
+{"id": "ext-012", "report": "Windows 11 Pro 23H2, WorkHub 3.4.1. 1) 메신저 실행 2) 파일 탭 3) 50MB 파일 드래그 → 업로드 실패", "env": ["Windows 11"], "env_forbid": [], "app_version": "3.4.1", "steps": ["메신저 실행", "파일 탭", "50MB 파일 드래그"], "tags": []}
+{"id": "ext-013", "report": "엣지 브라우저로 웹 버전 쓰는데 엑셀 내보내기 하면 한글 깨져요.", "env": ["엣지", "Edge"], "env_forbid": [], "app_version": "", "steps": ["엑셀 내보내기"], "tags": []}
+{"id": "ext-014", "report": "앱 정보 화면에 3.4.2 (빌드 1187)이라고 나와요. 갤럭시에서 사진 첨부하면 꺼져요.", "env": ["갤럭시"], "env_forbid": [], "app_version": "3.4.2", "steps": ["사진 첨부"], "tags": ["build_trap"]}
+{"id": "ext-015", "report": "회사에서 받은 아이폰 15(iOS 18.1)인데 3.4.2 앱에서 결재 승인 버튼이 화면 밖으로 잘려요.", "env": ["아이폰 15", "iOS 18.1"], "env_forbid": [], "app_version": "3.4.2", "steps": [], "tags": []}
+{"id": "ext-016", "report": "맥 OS 14, 앱 3.4.0. 설정 > 화면 > 다크 모드 켬 → 결재 문서 열기 → 글자 안 보임", "env": ["맥 OS 14", "macOS 14"], "env_forbid": [], "app_version": "3.4.0", "steps": ["설정", "화면", "다크 모드 켬", "결재 문서 열기"], "tags": []}
+{"id": "ext-017", "report": "결재 문서 저장했다가 다시 열면 비어 있어요. 3.3.3 버전, 윈도우.", "env": ["윈도우", "Windows"], "env_forbid": [], "app_version": "3.3.3", "steps": ["결재 문서 저장", "다시 열기"], "tags": []}
+{"id": "ext-018", "report": "요즘 앱이 느려요.", "env": [], "env_forbid": [], "app_version": "", "steps": [], "tags": ["vague"]}
+{"id": "ext-019", "report": "iOS 16 아이폰 11, 앱 3.2.0. 홈 화면에 위젯 추가 → 하루 지나도 일정 그대로.", "env": ["iOS 16", "아이폰 11"], "env_forbid": [], "app_version": "3.2.0", "steps": ["홈 화면에 위젯 추가"], "tags": []}
+{"id": "ext-020", "report": "갤럭시 탭 S9, One UI 6, 앱 3.4.1에서 화상회의 들어가서 화면 공유 누르면 꺼져요.", "env": ["갤럭시 탭 S9", "One UI 6"], "env_forbid": [], "app_version": "3.4.1", "steps": ["화상회의 참여", "화면 공유 누름"], "tags": []}
+{"id": "ext-021", "report": "3.4.2로 업데이트한 뒤 윈도우 10에서 자동 로그인이 매번 풀려요. 재부팅하면 그래요.", "env": ["윈도우 10", "Windows 10"], "env_forbid": [], "app_version": "3.4.2", "steps": ["재부팅"], "tags": []}
+{"id": "ext-022", "report": "Safari 17로 웹 버전 접속, 회의실 예약 → 날짜 선택 → E-502 오류", "env": ["Safari 17", "사파리 17"], "env_forbid": [], "app_version": "", "steps": ["웹 버전 접속", "회의실 예약", "날짜 선택"], "tags": ["error_code"]}
+{"id": "ext-023", "report": "안드로이드 13 쓰는데 3.1 버전 앱이에요. 알림이 두 번씩 와요.", "env": ["안드로이드 13", "Android 13"], "env_forbid": [], "app_version": "3.1.0", "steps": [], "tags": ["version_partial"]}
+{"id": "ext-024", "report": "앱 버전은 모르겠어요. 윈도우 11에서 출퇴근 버튼이 회색이에요.", "env": ["윈도우 11", "Windows 11"], "env_forbid": [], "app_version": "", "steps": [], "tags": []}
+{"id": "ext-025", "report": "iPhone 14 Pro, iOS 17.2, WorkHub 3.3.0 — 로그인 화면에서 Face ID 인증하면 앱 종료", "env": ["iPhone 14 Pro", "iOS 17.2"], "env_forbid": [], "app_version": "3.3.0", "steps": ["로그인 화면에서 Face ID 인증"], "tags": []}
+{"id": "ext-026", "report": "웹에서 PDF 첨부 열면 빈 페이지만 나와요. 크롬 최신 버전이에요.", "env": ["크롬", "Chrome"], "env_forbid": [], "app_version": "", "steps": ["PDF 첨부 열기"], "tags": []}
+{"id": "ext-027", "report": "맥북 에어 M2, macOS 15 Sequoia, 앱 3.4.2. 메신저 > 채팅방 > 나가기 누르면 다시 들어가져요.", "env": ["macOS 15", "Sequoia", "맥북 에어"], "env_forbid": [], "app_version": "3.4.2", "steps": ["메신저", "채팅방", "나가기 누름"], "tags": []}
+{"id": "ext-028", "report": "3.4.1 버전 iOS 앱, 아이폰 13. 일정 알림이 두 번 와요.", "env": ["아이폰 13", "iOS"], "env_forbid": [], "app_version": "3.4.1", "steps": [], "tags": []}
+{"id": "ext-029", "report": "OS는 윈도우 11이고요, 앱 버전은 3.4.2인데, 회의실 예약에서 날짜 누르면 E-502 떠요. 크롬 말고 앱에서요.", "env": ["윈도우 11", "Windows 11"], "env_forbid": ["크롬", "chrome"], "app_version": "3.4.2", "steps": ["회의실 예약", "날짜 누름"], "tags": ["negation"]}
+{"id": "ext-030", "report": "iOS 18 업데이트 전에는 됐는데 업데이트 후 앱 3.4.2에서 로그인 안 돼요.", "env": ["iOS 18"], "env_forbid": [], "app_version": "3.4.2", "steps": ["로그인"], "tags": []}
+{"id": "ext-031", "report": "갤럭시 S22로 앱 3.4.0 쓸 때 사진 첨부하면 꺼졌는데, 지금 갤럭시 S24 + 앱 3.4.2에서도 그래요.", "env": ["갤럭시 S24", "S24"], "env_forbid": ["S22"], "app_version": "3.4.2", "steps": ["사진 첨부"], "tags": ["old_device"]}
+{"id": "ext-032", "report": "아이폰인데 버전은 17.4예요. 앱은 3.3.2.", "env": ["아이폰", "17.4"], "env_forbid": [], "app_version": "3.3.2", "steps": [], "tags": ["implicit_os"]}
+{"id": "ext-033", "report": "윈도우 7에서 PC 버전 3.1.0 설치하면 설치 중 오류 0x80070005가 나요.", "env": ["윈도우 7", "Windows 7"], "env_forbid": [], "app_version": "3.1.0", "steps": ["PC 버전 설치"], "tags": ["error_code"]}
+{"id": "ext-034", "report": "웹 버전(엣지 131)에서 3.4.2… 아니 3.4.1이에요. 결재 버튼 누르면 흰 화면.", "env": ["엣지 131", "Edge 131"], "env_forbid": [], "app_version": "3.4.1", "steps": ["결재 버튼 누름"], "tags": ["corrected"]}
+{"id": "ext-035", "report": "로그인할 때 꺼져요. 폰은 아이폰 12고 iOS 버전은 모르겠어요.", "env": ["아이폰 12"], "env_forbid": [], "app_version": "", "steps": ["로그인"], "tags": []}
+{"id": "ext-036", "report": "WorkHub 3.4.2 / Android 14 / Pixel 8 / 재현: 앱 실행 → 알림 탭 → 알림 하나 누름 → 앱 종료", "env": ["Android 14", "Pixel 8"], "env_forbid": [], "app_version": "3.4.2", "steps": ["앱 실행", "알림 탭", "알림 누름"], "tags": []}
+{"id": "ext-037", "report": "어제부터 메신저 화면이 하얗게 보여요.", "env": [], "env_forbid": [], "app_version": "", "steps": [], "tags": []}
+{"id": "ext-038", "report": "PC 앱 3.4.2, 윈도우 11에서 화면 배율 150%로 바꾸면 결재 화면 글자가 겹쳐요.", "env": ["윈도우 11", "Windows 11"], "env_forbid": [], "app_version": "3.4.2", "steps": ["화면 배율 150%로 변경"], "tags": []}
+{"id": "ext-039", "report": "아이패드 미니 6 / iPadOS 17.3 / 3.3.1 / 로그인 직후 종료", "env": ["iPadOS 17.3", "아이패드 미니 6"], "env_forbid": [], "app_version": "3.3.1", "steps": ["로그인"], "tags": []}
+{"id": "ext-040", "report": "버전 3.40 아니고 3.4.0이요. 맥에서 다크 모드면 글자 안 보임.", "env": ["맥", "macOS"], "env_forbid": [], "app_version": "3.4.0", "steps": ["다크 모드 켬"], "tags": ["corrected"]}

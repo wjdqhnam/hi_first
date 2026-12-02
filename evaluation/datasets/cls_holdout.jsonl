@@ -1,0 +1,24 @@
+{"id": "clsh-001", "report": "회의록 첨부를 누르면 다운로드가 0%에서 멈춰요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-002", "report": "결재 알림을 눌러도 해당 문서가 안 열리고 홈으로 가요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-003", "report": "프로필 사진을 바꿨는데 다른 사람에게는 예전 사진으로 보여요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-004", "report": "일정 초대 수락 버튼을 누르면 '권한 없음'이 떠요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-005", "report": "자동 저장 켜 놨는데 작성하던 결재 문서가 날아갔어요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-006", "report": "공지사항 목록이 빈 화면으로 나와요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-007", "report": "메신저 파일 검색 결과가 0건으로 나와요. 분명히 파일이 있는데요.", "label": "버그", "acceptable": ["문의"], "difficulty": "medium", "note": ""}
+{"id": "clsh-008", "report": "근태 메뉴에 들어가는 방법을 알려주세요. 눌러도 아무 반응이 없어요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": ""}
+{"id": "clsh-009", "report": "화상회의 녹화 버튼이 원래 있었는데 업데이트 후 안 보여요.", "label": "버그", "acceptable": ["문의"], "difficulty": "hard", "note": ""}
+{"id": "clsh-010", "report": "결재 문서 인쇄하면 마지막 페이지가 잘려요.", "label": "버그", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-011", "report": "회의실 예약은 며칠 전부터 가능한가요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-012", "report": "메신저 상태 메시지는 어디서 바꿔요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-013", "report": "앱 알림을 일시적으로 끄는 방법이 있나요?", "label": "문의", "acceptable": ["개선 요청"], "difficulty": "medium", "note": ""}
+{"id": "clsh-014", "report": "결재 문서 보존 기간이 어떻게 되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-015", "report": "PC 앱이랑 모바일 앱 동시에 로그인해도 되나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-016", "report": "위젯 추가는 어떻게 하나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-017", "report": "새 버전 3.5.0 업데이트 내용 미리 알 수 있나요?", "label": "문의", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-018", "report": "결재 문서에 댓글 기능이 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-019", "report": "회의실 예약할 때 자주 쓰는 회의실을 즐겨찾기하게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-020", "report": "메신저 읽음 표시를 끌 수 있게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-021", "report": "출장 신청서 양식을 모바일에서도 쓸 수 있게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-022", "report": "일정 색깔을 더 다양하게 고를 수 있으면 좋겠어요.", "label": "개선 요청", "acceptable": [], "difficulty": "easy", "note": ""}
+{"id": "clsh-023", "report": "매번 로그인할 때 회사 코드 입력하는 게 귀찮아요. 기억하게 해 주세요.", "label": "개선 요청", "acceptable": [], "difficulty": "hard", "note": ""}
+{"id": "clsh-024", "report": "검색이 너무 느려서 불편해요. 더 빠르게 해 주세요.", "label": "개선 요청", "acceptable": ["버그"], "difficulty": "hard", "note": ""}
