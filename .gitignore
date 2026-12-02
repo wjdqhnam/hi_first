@@ -10,3 +10,4 @@ evaluation/results/
 __pycache__/
 .venv/
 .hallmark/
+TODO.md
